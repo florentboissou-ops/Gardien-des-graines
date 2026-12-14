@@ -47,7 +47,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => {
+        keys.filter(k => k.startsWith('gardien-graines') && k !== CACHE_NAME).map(k => {
           console.log('[SW] Suppression ancien cache:', k);
           return caches.delete(k);
         })
