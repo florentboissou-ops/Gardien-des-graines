@@ -232,6 +232,30 @@
   </div>
 </div>
 
+<div id="modal-needs" class="modal-overlay">
+  <div class="modal-content" style="max-width:600px">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>Seuils par espèce</h3><button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button></div>
+    <p style="font-size:0.88rem; color:var(--texte-gris); margin-bottom:10px">Indique combien de graines tu sèmes par variété et par an. Seuil = semis × années de réserve. Un sachet du commerce compte comme suffisant. Champ vide : rien ne change.</p>
+    <label style="display:flex; align-items:center; gap:10px; font-weight:700; margin-bottom:10px">Années de réserve<input id="needs-years" class="form-input" type="number" min="1" max="10" style="width:80px; padding:8px" oninput="UI.updateNeeds()"></label>
+    <div style="display:grid; grid-template-columns:minmax(0,1fr) 84px 120px; gap:8px; font-size:0.75rem; font-weight:700; color:var(--texte-gris); padding-bottom:4px"><span>Espèce</span><span>Graines / an</span><span>Seuil</span></div>
+    <div id="needs-list" style="max-height:46vh; overflow-y:auto"></div>
+    <button class="btn btn-primary" style="width:100%; margin-top:14px" onclick="App.handleNeeds()"><i class="fas fa-check"></i> Appliquer</button>
+  </div>
+</div>
+
+<div id="modal-plan-year" class="modal-overlay">
+  <div class="modal-content" style="max-width:640px">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 id="py-title"></h3><button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button></div>
+    <p style="font-size:0.88rem; color:var(--texte-gris); margin-bottom:10px">Les variétés à renouveler, les plus menacées en premier. Seules celles que tu coches seront prévues.</p>
+    <div style="display:flex; gap:8px; margin-bottom:8px">
+      <select id="py-species" class="form-select" style="padding:9px; min-width:0" onchange="UI.renderPlanYear()"></select>
+      <button class="btn btn-sm btn-secondary" style="flex-shrink:0" onclick="UI.pickTop(15)">Cocher les 15 premières</button>
+    </div>
+    <div id="py-list" style="max-height:52vh; overflow-y:auto"></div>
+    <button class="btn btn-primary" style="width:100%; margin-top:14px" onclick="App.handlePlanYear()"><i class="fas fa-check"></i> <span id="py-count"></span></button>
+  </div>
+</div>
+
 <div id="modal-cycles" class="modal-overlay">
   <div class="modal-content" style="max-width:600px">
     <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -310,6 +334,7 @@
   <div id="view-species" class="view-section">
     <input id="species-search" class="form-input" placeholder="🔍 Trouver une variété ou une espèce" autocomplete="off" oninput="App.renderSpeciesList()" style="margin-bottom:14px; background:var(--blanc-pur)">
     <button class="btn btn-secondary btn-sm" onclick="UI.openCycles()" style="width:100%; margin:-4px 0 14px"><i class="fas fa-hourglass-half"></i> Durées de conservation par espèce</button>
+    <button class="btn btn-secondary btn-sm" onclick="UI.openNeeds()" style="width:100%; margin:-6px 0 14px"><i class="fas fa-bell"></i> Seuils d'alerte par espèce</button>
     <div id="species-list"></div>
     <div style="text-align:center; margin:24px 0 90px"><button class="btn btn-secondary btn-sm" onclick="App.confirmMergeDuplicateSpecies()"><i class="fas fa-compress-arrows-alt"></i> Fusionner les espèces en double</button></div>
     <button class="btn btn-primary btn-float" onclick="UI.openModal('modal-species')"><i class="fas fa-plus"></i></button>
@@ -399,6 +424,7 @@
 
   <div id="view-production" class="view-section">
 
+    <div id="prod-tools" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px"></div>
     <!-- Statistiques production -->
     <div id="prod-stats" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap:10px; margin-bottom:12px;"></div>
 
@@ -428,7 +454,6 @@
       </div>
     </div>
 
-    <div id="prod-obsolete"></div>
     <div id="production-list" style="padding-bottom: 140px;"></div>
     <button class="btn btn-primary btn-float" onclick="UI.openModal('modal-production')"><i class="fas fa-plus"></i></button>
   </div>
@@ -890,6 +915,20 @@ const App = {
     'radis': 5, 'rutabaga': 4, 'scorsonere': '~2', 'tomate': 4, 'tomatillo': '~4'
   },
 
+  // [graines semées par variété et par an, graines par gramme] : valeurs de départ, modifiables
+  SEED_NEED: {
+    'ail': [30, 250], 'aubergine': [10, 230], 'basilic': [20, 600], 'bette': [20, 57], 'betterave': [60, 55], 'brocoli': [15, 320],
+    'carotte': [300, 820], 'celeri branche': [30, 2500], 'celeri rave': [30, 2500], 'chicoree': [40, 600], 'chou cabus': [15, 320],
+    'chou chinois': [20, 350], 'chou de bruxelles': [15, 320], 'chou fleur': [15, 320], 'chou frise': [15, 320], 'chou rave': [20, 320],
+    'concombre': [8, 35], 'coton': [6, 10], 'courges': [6, 6], 'courgette': [6, 7], 'epinard': [100, 100], 'fenouil': [30, 230],
+    'feves': [30, 0.7], 'gombo': [15, 18], 'haricot': [60, 3], 'haricot a rames': [40, 3], 'haricot a rames mangetout': [40, 3],
+    'laitue': [40, 880], 'melon': [10, 35], 'moutarde': [50, 500], 'navet': [80, 430], 'oignon': [200, 300], 'panais': [80, 250],
+    'pasteque': [8, 11], 'perilla': [10, 800], 'physalis': [6, 1000], 'piment': [5, 160], 'poireau': [100, 390], 'pois': [100, 4],
+    'pois chiche': [50, 3], 'poivron': [5, 160], 'radis': [100, 90], 'rutabaga': [40, 430], 'salade': [100, 800], 'scorsonere': [80, 70],
+    'sesame': [30, 350], 'tomate': [12, 300], 'tomatillo': [6, 700], 'verdure': [50, 400]
+  },
+  needOf(sp) { const d = this.SEED_NEED[normText(sp.name)] || []; return { sow: sp.sowPerYear || d[0] || '', perGram: d[1] || 100 }; },
+
   // --- 2. UTILITAIRES & SAUVEGARDE ---
   generateId() { 
     return Date.now().toString(36) + Math.random().toString(36).slice(2,8); 
@@ -1347,39 +1386,101 @@ const App = {
     return info.oldestValidProdYear !== null && new Date().getFullYear() - info.oldestValidProdYear >= (parseInt(v.renewalCycle) || 3) - 1;
   },
   // Production créée d'office et jamais touchée
-  isBlankProduction(p) { return p.status === 'planned' && (p.plants === null || p.plants === undefined) && !p.stockAdded && !(parseFloat(p.harvestQty) > 0); },
-  obsoleteProductions() {
-    const ty = this.getTargetPlanningYear();
-    return this.data.productions.filter(p => {
-      const v = this.varById(p.varId);
-      return v && parseInt(p.year) >= ty && this.isBlankProduction(p) && !this.needsProduction(v, ty);
+  isBlankProduction(p) { return !p.chosen && this.isUntouched(p); },
+  isUntouched(p) { return p.status === 'planned' && (p.plants === null || p.plants === undefined) && !p.stockAdded && !(parseFloat(p.harvestQty) > 0); },
+
+  // Variétés à renouveler pour l'année visée, de la plus menacée à la moins urgente
+  planCandidates(year) {
+    const existing = new Map();
+    this.data.productions.filter(p => parseInt(p.year) === year && !this.isBlankProduction(p)).forEach(p => existing.set(p.varId, p));
+    const out = [];
+    this.data.varieties.forEach(v => {
+      const prod = existing.get(v.id);
+      const wanted = !v.disableTracking && v.renewalMode === 'produce' && this.needsProduction(v, year);
+      if (!prod && !wanted) return;
+      const lots = this.data.stocks.filter(s => s.varId === v.id && parseFloat(s.qty) > 0);
+      const best = lots.length ? Math.max(...lots.map(s => parseInt(s.exp))) : null;
+      const usable = lots.filter(s => parseInt(s.exp) >= year);
+      const cover = usable.reduce((n, s) => n + parseFloat(s.qty) / this.minOf(v, s.unit), 0);
+      let rank, why;
+      if (!lots.length) { rank = 5; why = 'Plus de graines : à racheter ou récupérer'; }
+      else if (best < year - 2) { rank = 4; why = `Lots expirés depuis ${best} : tester la germination`; }
+      else if (best <= year) { rank = 1; why = best < year ? `Dernière chance : graines expirées fin ${best}` : `Dernière chance : graines valables jusqu'à fin ${best}`; }
+      else if (!this.isEnough(cover)) { rank = 2; why = `Stock faible : ${Math.floor(cover * 100)} % du seuil`; }
+      else { rank = 3; why = 'Lots vieillissants'; }
+      out.push({ v, prod, rank, why, best: best || 0, cover, stock: this.stockText(lots), sp: this.spById(v.spId)?.name || '?' });
     });
+    return out.sort((a, b) => a.rank - b.rank || (a.rank === 2 ? a.cover - b.cover : a.best - b.best) || a.sp.localeCompare(b.sp, 'fr') || a.v.name.localeCompare(b.v.name, 'fr'));
   },
-  removeObsoleteProductions() {
-    const list = this.obsoleteProductions();
-    if (!list.length || !confirm(`Retirer ${list.length} production(s) vide(s) dont le stock est désormais suffisant ?\n\n${list.map(p => `${this.varById(p.varId).name} (${p.year})`).join(', ')}`)) return;
-    this.backup('avant nettoyage des productions');
-    const ids = new Set(list.map(p => p.id));
-    this.data.productions = this.data.productions.filter(p => !ids.has(p.id));
+  handlePlanYear() {
+    const year = UI.planYear, picked = UI.planPicked;
+    const auto = this.data.productions.filter(p => parseInt(p.year) === year && this.isBlankProduction(p)).length;
+    if (auto && !confirm(`${picked.size} production(s) prévue(s) pour ${year}.\nLes ${auto} productions vides créées automatiquement pour ${year} sont remplacées par ce choix.\n\nContinuer ?`)) return;
+    this.backup('avant choix des productions');
+    // On retire les fiches vides et les choix décochés ; tout ce qui a été commencé reste
+    this.data.productions = this.data.productions.filter(p => parseInt(p.year) !== year || !this.isUntouched(p) || (p.chosen && picked.has(p.varId)));
+    const have = new Set(this.data.productions.filter(p => parseInt(p.year) === year).map(p => p.varId));
+    picked.forEach(id => { if (!have.has(id)) this.data.productions.push({ id: `auto-${id}-${year}`, varId: id, year, plants: null, status: 'planned', harvestQty: 0, harvestUnit: 'gr', stockAdded: false, chosen: true }); });
     this.saveAll();
-    this.renderProductionList();
-    UI.toast(`${ids.size} production(s) retirée(s).`);
+    this.computeAlerts();
+    this.refreshActiveView();
+    UI.closeModals();
+    UI.toast(`${picked.size} production(s) prévue(s) pour ${year}.`);
   },
 
-  checkAutoPlanning() {
-    const targetYear = this.getTargetPlanningYear();
-    const planned = new Set(this.data.productions.filter(p => parseInt(p.year) >= targetYear && parseInt(p.year) <= targetYear + 1).map(p => p.varId));
-    let plannedCount = 0;
-    this.data.varieties.forEach(v => {
-      if (v.disableTracking === true || v.renewalMode !== 'produce' || planned.has(v.id) || !this.needsProduction(v, targetYear)) return;
-      // Identifiant fixe : deux appareils créent la même fiche, pas un doublon
-      this.data.productions.push({ id: `auto-${v.id}-${targetYear}`, varId: v.id, year: targetYear, plants: null, status: 'planned', harvestQty: 0, harvestUnit: 'gr', stockAdded: false });
-      plannedCount++;
+  // Productions passées jamais clôturées : récoltées si un lot autoproduit de l'année existe, sinon jamais faites
+  pastProductions() {
+    const ty = this.getTargetPlanningYear(), done = [], never = [], open = [];
+    this.data.productions.filter(p => parseInt(p.year) < ty && p.status !== 'completed').forEach(p => {
+      const lots = this.data.stocks.filter(s => s.varId === p.varId && parseInt(s.prod) === parseInt(p.year) && (s.origine || 'produce') === 'produce');
+      if (lots.length) done.push({ p, lots }); else if (this.isUntouched(p)) never.push(p); else open.push(p);
     });
-    if (plannedCount > 0) {
-      this.saveAll();
-      UI.toast(`${plannedCount} production(s) planifiée(s) pour ${targetYear}.`);
-    }
+    return { done, never, open };
+  },
+  closePast() {
+    const { done, never, open } = this.pastProductions();
+    if (!done.length && !never.length) return;
+    const names = l => l.map(p => this.varById(p.varId)?.name.trim() || '?').join(', ');
+    if (!confirm(`À faire une fois ton stock de l'année saisi.\n\n${done.length} production(s) passent en « Récolté » (un lot de l'année existe).\n${never.length} fiche(s) vide(s) sans récolte sont supprimées.` + (open.length ? `\n${open.length} en cours sans lot restent telles quelles : ${names(open)}.` : '') + '\n\nUne sauvegarde automatique est faite avant. Continuer ?')) return;
+    this.backup('avant clôture des productions');
+    done.forEach(({ p, lots }) => {
+      const unit = lots[0].unit, qty = lots.filter(s => s.unit === unit).reduce((n, s) => n + parseFloat(s.qty), 0);
+      const plants = this.data.plannings.filter(x => x.varId === p.varId && x.status !== 'planned' && x.status !== 'cancelled' && String(x.sowingDate).startsWith(String(p.year))).reduce((n, x) => n + (x.expectedPlants || 0), 0);
+      Object.assign(p, { status: 'completed', harvestQty: Math.round(qty * 1000) / 1000, harvestUnit: unit, stockAdded: true, plants: p.plants || plants || null });
+    });
+    const ids = new Set(never.map(p => p.id));
+    this.data.productions = this.data.productions.filter(p => !ids.has(p.id));
+    this.saveAll();
+    this.computeAlerts();
+    this.refreshActiveView();
+    UI.toast(`${done.length} production(s) récoltée(s), ${ids.size} fiche(s) vide(s) retirée(s).`);
+  },
+  renderProdTools() {
+    const ty = this.getTargetPlanningYear(), { done, never } = this.pastProductions(), n = done.length + never.length;
+    document.getElementById('prod-tools').innerHTML = `<button class="btn btn-primary btn-sm" style="flex:1" onclick="UI.openPlanYear()"><i class="fas fa-list-check"></i> Choisir les productions ${ty}</button>` +
+      (n ? `<button class="btn btn-secondary btn-sm" style="flex:1" onclick="App.closePast()"><i class="fas fa-box-archive"></i> Clôturer ${ty - 1} (${n})</button>` : '');
+  },
+
+  handleNeeds() {
+    const years = parseFloat(document.getElementById('needs-years').value);
+    if (!(years >= 1 && years <= 10)) return UI.toast('Années de réserve : entre 1 et 10.');
+    const rows = [...document.querySelectorAll('.need-input')].map(i => ({ sp: this.spById(i.dataset.sp), sow: parseFloat(i.value) })).filter(r => r.sp && r.sow > 0);
+    if (!rows.length) return UI.toast('Aucune quantité saisie.');
+    const by = new Map(rows.map(r => [r.sp.id, r])), vars = this.data.varieties.filter(v => by.has(v.spId));
+    if (!confirm(`Recalculer les seuils de ${vars.length} variété(s), avec ${years} an(s) de réserve ?\n\nLes seuils actuels sont remplacés. Une sauvegarde automatique est faite avant.`)) return;
+    this.backup('avant changement des seuils');
+    this.data.reserveYears = years;
+    rows.forEach(r => { r.sp.sowPerYear = r.sow; });
+    vars.forEach(v => Object.assign(v, this.needThresholds(by.get(v.spId).sp, by.get(v.spId).sow, years)));
+    this.saveAll();
+    this.computeAlerts();
+    this.refreshActiveView();
+    UI.closeModals();
+    UI.toast(`Seuils recalculés pour ${vars.length} variété(s).`);
+  },
+  needThresholds(sp, sow, years) {
+    const seeds = Math.max(1, Math.round(sow * years)), g = seeds / this.needOf(sp).perGram;
+    return { minSeeds: seeds, minStockQty: Math.max(0.01, g >= 10 ? Math.round(g) : g >= 1 ? Math.round(g * 10) / 10 : Math.round(g * 100) / 100), minPackets: 1 };
   },
 
   computeAlerts() {
@@ -1581,7 +1682,6 @@ const App = {
     this.saveAll(); 
     this.refreshActiveView(); 
     UI.closeModals();
-    this.checkAutoPlanning();
     this.computeAlerts();
   },
 
@@ -1614,7 +1714,6 @@ const App = {
       if (exp !== s.exp) { s.exp = exp; lots++; }
     });
     this.saveAll();
-    this.checkAutoPlanning();
     this.computeAlerts();
     this.refreshActiveView();
     UI.closeModals();
@@ -1636,7 +1735,6 @@ const App = {
     vars.forEach(v => { v.renewalCycle = cyc.get(v.spId); });
     lots.forEach(x => { x.s.exp = x.exp; });
     this.saveAll();
-    this.checkAutoPlanning();
     this.computeAlerts();
     this.refreshActiveView();
     UI.closeModals();
@@ -1702,7 +1800,6 @@ const App = {
     }
     this.saveAll(); 
     this.computeAlerts(); 
-    this.checkAutoPlanning();
     this.refreshActiveView(); 
     UI.closeModals();
     document.querySelector(`#varieties-list .card[data-var-id="${varId}"]`)?.classList.add('flash');
@@ -2525,6 +2622,7 @@ const App = {
 
   renderProductionList() {
     const container = document.getElementById('production-list');
+    this.renderProdTools();
 
     // Mise à jour filtre espèces
     const spSel = document.getElementById('prod-filter-species');
@@ -2546,8 +2644,7 @@ const App = {
 
     if (this.data.productions.length === 0) {
       document.getElementById('prod-stats') && (document.getElementById('prod-stats').innerHTML = '');
-      document.getElementById('prod-obsolete').innerHTML = '';
-      container.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Aucune production planifiée.<br>L'app planifie automatiquement les renouvellements.</p></div>`;
+      container.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Aucune production planifiée.<br>Le bouton du haut propose les variétés à renouveler.</p></div>`;
       return;
     }
 
@@ -2555,9 +2652,6 @@ const App = {
     const filterSpId = spSel ? spSel.value : '';
     const filterYear = yearSel ? yearSel.value : '';
     const sortVal = document.getElementById('prod-sort') ? document.getElementById('prod-sort').value : 'year-desc';
-
-    const nObs = this.obsoleteProductions().length;
-    document.getElementById('prod-obsolete').innerHTML = nObs ? `<button class="btn btn-secondary btn-sm" style="width:100%; margin-bottom:12px" onclick="App.removeObsoleteProductions()"><i class="fas fa-broom"></i> ${nObs} production(s) devenue(s) inutile(s) : stock suffisant</button>` : '';
 
     // Stats sur toutes les productions (sans filtre)
     this.renderProductionStats(this.data.productions);
@@ -3107,13 +3201,16 @@ const UI = {
       document.getElementById('var-id').value = id;
       document.getElementById('var-spId').value = parentId || '';
       const v = App.data.varieties.find(x => x.id === id);
+      const pSp = App.spById(parentId), sibs = App.data.varieties.filter(x => x.spId === parentId);
+      // Nouvelle variété : mêmes durée et seuils que l'espèce
+      const sib = !v && pSp ? { ...(pSp.sowPerYear ? App.needThresholds(pSp, pSp.sowPerYear, App.data.reserveYears || 2) : { minStockQty: App.DEFAULT_MIN_STOCK_QTY }), renewalCycle: sibs.length && sibs.every(x => x.renewalCycle === sibs[0].renewalCycle) ? sibs[0].renewalCycle : 3 } : null;
       document.getElementById('var-name').value = v ? v.name : '';
-      document.getElementById('var-cycle').value = v ? v.renewalCycle : 3;
+      document.getElementById('var-cycle').value = v ? v.renewalCycle : (sib?.renewalCycle || 3);
       document.getElementById('var-mode').value = v ? v.renewalMode : 'produce';
       document.getElementById('var-notes').value = v ? v.notes : '';
-      document.getElementById('var-minStockQty').value = App.minOf(v, 'gr');
-      document.getElementById('var-minSeeds').value = App.minOf(v, 'graines');
-      document.getElementById('var-minPackets').value = App.minOf(v, 'sachets');
+      document.getElementById('var-minStockQty').value = v ? App.minOf(v, 'gr') : (sib ? sib.minStockQty : App.DEFAULT_MIN_STOCK_QTY);
+      document.getElementById('var-minSeeds').value = App.minOf(v || sib, 'graines');
+      document.getElementById('var-minPackets').value = App.minOf(v || sib, 'sachets');
       document.getElementById('var-disableTracking').checked = v ? (v.disableTracking || false) : false;
     }
     else if (modalId === 'modal-stock') {
@@ -3170,6 +3267,47 @@ const UI = {
       return vars.length ? `<optgroup label="${esc(sp.name)}">${vars.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>` : '';
     }).join('');
   },
+
+  openNeeds() {
+    document.getElementById('needs-years').value = App.data.reserveYears || 2;
+    document.getElementById('needs-list').innerHTML = [...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).filter(sp => App.data.varieties.some(v => v.spId === sp.id)).map(sp =>
+      `<div style="display:grid; grid-template-columns:minmax(0,1fr) 84px 120px; gap:8px; align-items:center; padding:5px 0; border-top:1px solid var(--bordure-douce)"><span style="font-weight:600; overflow-wrap:anywhere">${esc(sp.name)}</span><input class="form-input need-input" type="number" min="1" inputmode="numeric" style="padding:7px" value="${App.needOf(sp).sow}" data-sp="${sp.id}" oninput="UI.updateNeeds()" aria-label="Graines par an ${esc(sp.name)}"><span class="need-out" style="font-size:0.82rem; color:var(--texte-gris)"></span></div>`).join('');
+    this.updateNeeds();
+    this.openModal('modal-needs');
+  },
+  updateNeeds() {
+    const y = parseFloat(document.getElementById('needs-years').value) || 0;
+    document.querySelectorAll('.need-input').forEach(i => {
+      const n = parseFloat(i.value), t = n > 0 && y > 0 ? App.needThresholds(App.spById(i.dataset.sp), n, y) : null;
+      i.nextElementSibling.innerText = t ? `${t.minSeeds} graines ou ${String(t.minStockQty).replace('.', ',')} gr` : 'inchangé';
+    });
+  },
+
+  planYear: null, planPicked: new Set(), planList: [],
+  openPlanYear() {
+    this.planYear = App.getTargetPlanningYear();
+    this.planList = App.planCandidates(this.planYear);
+    this.planPicked = new Set(this.planList.filter(c => c.prod).map(c => c.v.id));
+    document.getElementById('py-title').innerText = `Productions ${this.planYear}`;
+    document.getElementById('py-species').innerHTML = '<option value="">Toutes les espèces</option>' + [...new Set(this.planList.map(c => c.sp))].sort((a, b) => a.localeCompare(b, 'fr')).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    this.renderPlanYear();
+    this.openModal('modal-plan-year');
+  },
+  renderPlanYear() {
+    const f = document.getElementById('py-species').value, col = { 1: 'var(--rouge-alerte)', 2: '#c2410c' };
+    document.getElementById('py-list').innerHTML = this.planList.filter(c => !f || c.sp === f).map(c => {
+      const locked = c.prod && !App.isUntouched(c.prod);
+      return `<label style="display:flex; gap:10px; align-items:flex-start; padding:9px 2px; border-top:1px solid var(--bordure-douce); cursor:pointer"><input type="checkbox" ${this.planPicked.has(c.v.id) ? 'checked' : ''} ${locked ? 'disabled' : ''} onchange="UI.pickPlan('${c.v.id}', this.checked)" style="width:20px; height:20px; flex-shrink:0; accent-color:var(--vert-principal)"><span><strong>${esc(c.v.name)}</strong> <span style="color:var(--texte-gris); font-size:0.85rem">${esc(c.sp)}</span><br><span style="font-size:0.85rem; color:${col[c.rank] || 'var(--texte-gris)'}">${locked ? 'Déjà commencée' : esc(c.why)}${c.stock ? ' · en stock : ' + esc(c.stock) : ''}</span></span></label>`;
+    }).join('') || '<p style="padding:16px; color:var(--texte-gris)">Rien à renouveler.</p>';
+    this.countPlan();
+  },
+  pickPlan(id, on) { if (on) this.planPicked.add(id); else this.planPicked.delete(id); this.countPlan(); },
+  pickTop(n) {
+    const f = document.getElementById('py-species').value;
+    this.planList.filter(c => (!f || c.sp === f) && c.rank < 5).slice(0, n).forEach(c => this.planPicked.add(c.v.id));
+    this.renderPlanYear();
+  },
+  countPlan() { document.getElementById('py-count').innerText = `Prévoir ${this.planPicked.size} production(s) en ${this.planYear}`; },
 
   openCycles() {
     document.getElementById('cycles-list').innerHTML = [...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(sp => {
@@ -3577,6 +3715,10 @@ const BatchStock = {
     const spId = document.getElementById('bs-new-species').value;
     if (!spId) return UI.toast("Choisissez l'espèce.");
     const v = { id: App.generateId(), spId, name, renewalCycle: 3, renewalMode: this.common.origine === 'produce' ? 'produce' : 'buy', notes: '', minStockQty: App.DEFAULT_MIN_STOCK_QTY, disableTracking: false };
+    const nsp = App.spById(spId);
+    if (nsp?.sowPerYear) Object.assign(v, App.needThresholds(nsp, nsp.sowPerYear, App.data.reserveYears || 2));
+    const sib = App.data.varieties.filter(x => x.spId === spId).map(x => parseInt(x.renewalCycle) || 3);
+    if (sib.length && sib.every(c => c === sib[0])) v.renewalCycle = sib[0];
     App.data.varieties.push(v);
     App.saveAll();
     this.filter = 'all';
@@ -3664,7 +3806,6 @@ const BatchStock = {
     });
     this.lastSave = { ids, prods, rows: this.rows, common: { ...c } };
     this.rows = {};
-    App.checkAutoPlanning();
     App.saveAll();
     App.computeAlerts();
     this.saveDraft();
@@ -3691,7 +3832,6 @@ const BatchStock = {
 window.onload = () => {
   App.loadAll();
   BatchStock.loadDraft();
-  App.checkAutoPlanning();
   App.renderAll();
   
   // Fermeture des modales au clic extérieur
