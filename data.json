@@ -3195,6 +3195,16 @@
       "notes": "",
       "minStockQty": 5,
       "disableTracking": true
+    },
+    {
+      "id": "my7hfzg8y6gdnu",
+      "spId": "_o2znjaz3b",
+      "name": "Mongolian Dwarf",
+      "renewalCycle": 3,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "disableTracking": false
     }
   ],
   "stocks": [
@@ -8326,6 +8336,16 @@
     {
       "id": "my7h6oigpnhi5c",
       "varId": "mlxpp85d54dii9",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7hfzhof5byzi",
+      "varId": "my7hfzg8y6gdnu",
       "year": 2027,
       "plants": null,
       "status": "planned",
