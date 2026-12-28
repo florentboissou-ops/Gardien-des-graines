@@ -3205,6 +3205,16 @@
       "notes": "",
       "minStockQty": 5,
       "disableTracking": false
+    },
+    {
+      "id": "my7hisdc9thfap",
+      "spId": "_o2znjaz3b",
+      "name": "Fireworks Nieuil",
+      "renewalCycle": 3,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "disableTracking": false
     }
   ],
   "stocks": [
@@ -8346,6 +8356,16 @@
     {
       "id": "my7hfzhof5byzi",
       "varId": "my7hfzg8y6gdnu",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7hise351yz2m",
+      "varId": "my7hisdc9thfap",
       "year": 2027,
       "plants": null,
       "status": "planned",
