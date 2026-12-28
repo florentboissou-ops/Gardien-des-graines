@@ -7499,6 +7499,806 @@
       "harvestQty": 0,
       "harvestUnit": "gr",
       "stockAdded": false
+    },
+    {
+      "id": "my7gtrsxne2k1g",
+      "varId": "_lolrwkpp9",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsymt1sqi",
+      "varId": "_u0bsiaatg",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsy7394p1",
+      "varId": "_fljh1goq8",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsyn22t1g",
+      "varId": "_dqrq06tkl",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszm5sjcw",
+      "varId": "mirvlhicy9ifwsr96d",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsza3qrs1",
+      "varId": "mirvlhicyfm2fwhy1oh",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszngpoen",
+      "varId": "mirvlhicg5fuqodxxlo",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszsj8g7z",
+      "varId": "mirvlhic6nvac6nt2pu",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszc5ne3x",
+      "varId": "miumnc0pnjbdase6ks",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz0v6aej",
+      "varId": "miumoqdn47nixrityku",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszskk3pg",
+      "varId": "miumrz4wun7a5hketk8",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz3b67tq",
+      "varId": "miumxn55mn88r6i7x3",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz05uwau",
+      "varId": "miumyag6oekl4ptxfbo",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszrkohmi",
+      "varId": "miumzr1mrn5chzoaf2",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszjdvp97",
+      "varId": "miun2sgi6byentdw7ke",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszsk720i",
+      "varId": "miun6ekywy0hosk6peq",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz3hosod",
+      "varId": "miuo50vzdmecmj2grz5",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz57eh7y",
+      "varId": "miuo7w3egdcchk42z2o",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszc5n7h2",
+      "varId": "miuo8k3m1nx1xkkn9v",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsznez9xi",
+      "varId": "miuohce4e1fjup03wdh",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz3tw8d8",
+      "varId": "miuoiey3jpyss37q5fo",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz1i8sji",
+      "varId": "miupw81nq1pdafhrpl",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszy0zbtu",
+      "varId": "miuq5ickhazq1iwnl6",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrsz5s7bu5",
+      "varId": "mivgpju8px39quqh3bg",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszeuqb7t",
+      "varId": "mivo7fz48w1nd96agc3",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszqvpi9l",
+      "varId": "mivob618d2swd11vyj5",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszel2i6t",
+      "varId": "mivodvm15ypb698eywf",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrszwewptx",
+      "varId": "miw41f2u5igykh49zrd",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0tr1lhm",
+      "varId": "miw4d5qfsnktqugxsf",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt02eyr2f",
+      "varId": "miw4dw37sjhbuw97oh",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0t7r60g",
+      "varId": "miw4gc6yedl4f0wvvc",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt006ubi2",
+      "varId": "miw5amvo1jnwbrtgla4",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt00iggu5",
+      "varId": "miw5bavqc0xii202urk",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0i9gzi8",
+      "varId": "miw5cirgw8pk5kgj8n",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt07esqjb",
+      "varId": "miw5t62x4heeu481q1x",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0vnhsym",
+      "varId": "miw614d3t5i85ngmr8j",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0x5ii4p",
+      "varId": "miw632rdzw2rpoi19e",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0cwq003",
+      "varId": "miw646mz7dsgv70b623",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0zxgt9p",
+      "varId": "miw66netdswxx3a7oi",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt04bufz0",
+      "varId": "miw67as5z7dausm1cfp",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0z6i3qt",
+      "varId": "miw68jquqyt2r8wsds",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0y7djwy",
+      "varId": "miw6bklo6k80ws9ykrr",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0jfhfc2",
+      "varId": "miw6g8nyb2tg9imo797",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0jfr3dm",
+      "varId": "miw6i1y9ucauvn1zaed",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0gita2u",
+      "varId": "miw6ji3dwh70tfm337",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt02v51l7",
+      "varId": "miw6kdpv4rwsq54v21g",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0pz7n8g",
+      "varId": "miw6lojr6mp20yc7lz5",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0ibz9w6",
+      "varId": "miw6olxe4riw6yipoa3",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0ku8uaf",
+      "varId": "miw6qez4i1m8cgbjm2",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt03dghc6",
+      "varId": "miw6sgb2ua54787xem",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0s2qxgu",
+      "varId": "miw6tbclblwukucnybk",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0ow4d8j",
+      "varId": "miw6vd3bp7c7mlcjsck",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0ix4vfj",
+      "varId": "miw6w7l9c7jt2bmp5qo",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt037xzg5",
+      "varId": "mixhehry84tzhw",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0lzpqh0",
+      "varId": "mixhfwfhkwdh7m",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0dcimm2",
+      "varId": "mixhh0h8rvcphz",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0ri61wu",
+      "varId": "mixhkgk4p8nhdm",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt09zdt2z",
+      "varId": "mixhlvv1ne6evp",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0afnfcm",
+      "varId": "mixhsxkogr4cg1",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0tmxo93",
+      "varId": "mixhw9m860vwvt",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt0s8l5ty",
+      "varId": "mixhz0mxry3po3",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1hfx6n5",
+      "varId": "mixib2uw5xm6po",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1exw0ne",
+      "varId": "mixie9l5vfqfol",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1ybclxz",
+      "varId": "mixipkubv7rcrm",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1j1x1qa",
+      "varId": "mixiry737t1oe6",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1npok9p",
+      "varId": "mj19jtyjc7rkxc",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1m0tzaa",
+      "varId": "mj19o7a3zf5fu1",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1w6ynru",
+      "varId": "mj19px0jwpaac0",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1ee15wx",
+      "varId": "mj19rrtklab2zo",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1vvuaci",
+      "varId": "mj19vndjqdn2xz",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1xh5ctl",
+      "varId": "mj19xk5x0m3crb",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1cxfngi",
+      "varId": "mj19z5f0sg4m72",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1jd04a5",
+      "varId": "mj1a0s3z2un36y",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1kctwdb",
+      "varId": "mj1a78jvto3gb7",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1mqxbj6",
+      "varId": "mj1abw2i6uty53",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1zbjd7h",
+      "varId": "mj1af7dmkpcn0a",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt10vjjci",
+      "varId": "mj4r3i22ds4yrv",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt18j7m7c",
+      "varId": "mjajkufi830qua",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt11h75dv",
+      "varId": "mlmrr221barz9y",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7gtrt1ix4noh",
+      "varId": "mlxpp85d54dii9",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
     }
   ],
   "plannings": [
