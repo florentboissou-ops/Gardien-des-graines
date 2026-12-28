@@ -3215,6 +3215,16 @@
       "notes": "",
       "minStockQty": 5,
       "disableTracking": false
+    },
+    {
+      "id": "my7hkq1tu4i58r",
+      "spId": "_o2znjaz3b",
+      "name": "Cerise jaune charlotte",
+      "renewalCycle": 3,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "disableTracking": false
     }
   ],
   "stocks": [
@@ -8366,6 +8376,16 @@
     {
       "id": "my7hise351yz2m",
       "varId": "my7hisdc9thfap",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "my7hkq2f41n0df",
+      "varId": "my7hkq1tu4i58r",
       "year": 2027,
       "plants": null,
       "status": "planned",
