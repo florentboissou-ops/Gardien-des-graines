@@ -205,7 +205,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -216,7 +216,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -227,7 +227,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -238,7 +238,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -249,7 +249,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -260,7 +260,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -271,7 +271,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -282,7 +282,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -293,7 +293,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -304,7 +304,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -315,7 +315,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "buy",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -326,7 +326,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -337,7 +337,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -348,7 +348,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -359,7 +359,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -370,7 +370,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -381,7 +381,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -392,7 +392,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -403,7 +403,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -414,7 +414,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": true
     },
@@ -425,7 +425,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": true
     },
@@ -436,7 +436,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -447,7 +447,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -458,7 +458,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": true
     },
@@ -469,7 +469,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -480,7 +480,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -491,7 +491,7 @@
       "renewalCycle": 5,
       "productionNotes": "",
       "renewalMode": "produce",
-      "notes": "undefined",
+      "notes": "",
       "minStockQty": 5,
       "disableTracking": false
     },
@@ -504,7 +504,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_dy94x6km8",
@@ -515,7 +515,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_dqrq06tkl",
@@ -526,7 +526,7 @@
       "minStockQty": 5,
       "disableTracking": false,
       "renewalMode": "produce",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_ygdtwc1cc",
@@ -537,7 +537,7 @@
       "minStockQty": 5,
       "disableTracking": false,
       "renewalMode": "produce",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_cm6cfxjep",
@@ -548,7 +548,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_teomt1wm3",
@@ -559,7 +559,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_cen6idmgg",
@@ -570,7 +570,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_1vdwitikf",
@@ -581,7 +581,7 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": "undefined"
+      "notes": ""
     },
     {
       "id": "_t6ys4vxb4",
@@ -590,7 +590,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_mbgcpcgoz",
@@ -599,8 +600,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "renewalMode": "",
-      "notes": "undefined",
+      "renewalMode": "produce",
+      "notes": "",
       "disableTracking": false
     },
     {
@@ -610,7 +611,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_i1zzgc5i4",
@@ -619,7 +621,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_o470za1py",
@@ -628,7 +631,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_ua205uiw8",
@@ -637,7 +641,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_fkie4nhe8",
@@ -646,7 +651,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_73zrp9vot",
@@ -655,7 +661,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "_s20zb1zuc",
@@ -664,7 +671,8 @@
       "renewalCycle": 3,
       "productionNotes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "renewalMode": "produce"
     },
     {
       "id": "mirvlhib2xcl3zd8v4j",
@@ -6970,14 +6978,6 @@
   ],
   "wishlist": [
     {
-      "id": "miuskzmzp0halvvmsl",
-      "species": "Chou Cabus",
-      "variety": "Quintal d'Alsace ",
-      "supplier": "AUTO (Achat Urgent)",
-      "price": "?",
-      "ordered": false
-    },
-    {
       "id": "miuskzmzc8jygbw4o1d",
       "species": "Chou Cabus",
       "variety": "Aubervilliers ",
@@ -7157,38 +7157,6 @@
       "id": "mkclp15b21ev3q",
       "species": "Ail",
       "variety": "'Hun Ken' Fragrant Flowered Garlic",
-      "supplier": "AUTO (Stock Critique)",
-      "price": "?",
-      "ordered": false
-    },
-    {
-      "id": "mlxq4llfw8gyj5",
-      "species": "Poivron",
-      "variety": "BIG BERTHA",
-      "supplier": "AUTO (Stock Critique)",
-      "price": "?",
-      "ordered": false
-    },
-    {
-      "id": "mlxq4llgbt6n5c",
-      "species": "Poivron",
-      "variety": "ZULU",
-      "supplier": "AUTO (Stock Critique)",
-      "price": "?",
-      "ordered": false
-    },
-    {
-      "id": "mmfbau8qa7cnex",
-      "species": "Poivron",
-      "variety": "YOLO WONDER",
-      "supplier": "AUTO (Stock Critique)",
-      "price": "?",
-      "ordered": false
-    },
-    {
-      "id": "mmtjlss5441ctu",
-      "species": "Poivron",
-      "variety": "CALIFORNIA MIRACLE",
       "supplier": "AUTO (Stock Critique)",
       "price": "?",
       "ordered": false
@@ -8738,6 +8706,46 @@
     {
       "id": "my7hl5aflkzyyr",
       "varId": "my7hl59pavnarw",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "auto-_q2wclgsbf-2027",
+      "varId": "_q2wclgsbf",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "auto-_i1zzgc5i4-2027",
+      "varId": "_i1zzgc5i4",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "auto-_fkie4nhe8-2027",
+      "varId": "_fkie4nhe8",
+      "year": 2027,
+      "plants": null,
+      "status": "planned",
+      "harvestQty": 0,
+      "harvestUnit": "gr",
+      "stockAdded": false
+    },
+    {
+      "id": "auto-_s20zb1zuc-2027",
+      "varId": "_s20zb1zuc",
       "year": 2027,
       "plants": null,
       "status": "planned",
