@@ -6691,6 +6691,17 @@
       "notes": "",
       "origine": "produce",
       "fournisseur": ""
+    },
+    {
+      "id": "my7i1emzyuxtyv",
+      "varId": "_0c54bj9w5",
+      "qty": 100,
+      "unit": "graines",
+      "prod": 2026,
+      "exp": 2029,
+      "notes": "",
+      "origine": "produce",
+      "fournisseur": ""
     }
   ],
   "wishlist": [
