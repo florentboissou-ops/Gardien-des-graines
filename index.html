@@ -125,12 +125,12 @@
     .tab-btn.active { background: var(--blanc-pur); color: var(--vert-fonce); box-shadow: var(--ombre-douce); }
 
     /* --- TOAST & ETATS --- */
-    #toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(27, 67, 50, 0.95); backdrop-filter: blur(4px); color: var(--blanc-pur); padding: 12px 24px; border-radius: 30px; font-weight: 600; z-index: 300; opacity: 0; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; box-shadow: var(--ombre-flottante); }
+    #toast { position: fixed; top: 12px; width: max-content; max-width: calc(100vw - 24px); left: 50%; transform: translateX(-50%) translateY(-20px); background: rgba(27, 67, 50, 0.95); backdrop-filter: blur(4px); color: var(--blanc-pur); padding: 12px 24px; border-radius: 30px; font-weight: 600; z-index: 300; opacity: 0; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; box-shadow: var(--ombre-flottante); }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     
-    .view-section { display: none; animation: fadeIn 0.3s ease forwards; }
+    .view-section { display: none; animation: fadeIn 0.3s ease; }
     .view-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     
     .empty-state { text-align: center; padding: 48px 20px; color: var(--texte-gris); background: var(--blanc-pur); border-radius: var(--rayon-bordure); border: 2px dashed var(--bordure-douce); }
     .empty-state i { font-size: 3rem; margin-bottom: 16px; color: var(--vert-clair); }
@@ -139,6 +139,35 @@
     .plan-pill { padding: 6px 12px; border-radius: 20px; border: 2px solid var(--bordure-douce); background: var(--blanc-pur); color: var(--texte-gris); font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: var(--transition-rapide); }
     .plan-pill:hover { border-color: var(--vert-principal); color: var(--vert-principal); }
     .plan-pill.active { background: var(--vert-principal); color: #fff; border-color: var(--vert-principal); }
+
+    /* --- SAISIE EN LOT --- */
+    #view-batch-stock { padding-bottom: 110px; }
+    .bs-common { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    .bs-common label { font-size: 0.8rem; font-weight: 600; color: var(--texte-gris); }
+    .bs-common .form-input, .bs-common .form-select { padding: 9px 10px; margin-top: 4px; font-weight: 400; color: var(--texte-sombre); }
+    .bs-tools { position: sticky; top: 68px; z-index: 30; background: var(--fond-creme); padding: 8px 0; }
+    .bs-tools-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .bs-tools .form-input, .bs-tools .form-select { padding: 10px; background: var(--blanc-pur); min-width: 0; }
+    .bs-group { font-weight: 800; color: var(--vert-fonce); margin: 14px 4px 6px; }
+    .bs-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px 92px 74px 74px; gap: 6px; align-items: center; background: var(--blanc-pur); padding: 8px 10px; border-left: 4px solid transparent; border-bottom: 1px solid var(--bordure-douce); }
+    .bs-row.filled { border-left-color: var(--vert-principal); background: #f0fdf4; }
+    .bs-row.invalid { border-left-color: var(--rouge-alerte); background: #fef2f2; }
+    .bs-row .form-input, .bs-row .form-select { padding: 9px 6px; min-width: 0; }
+    .bs-qty { text-align: right; font-weight: 700; }
+    .bs-name { font-weight: 600; overflow-wrap: anywhere; line-height: 1.25; }
+    .bs-sub { font-size: 0.78rem; color: var(--texte-gris); }
+    .bs-sub .dup { color: #c2410c; font-weight: 700; }
+    .bs-head { display: grid; grid-template-columns: minmax(0, 1fr) 76px 92px 74px 74px; gap: 6px; padding: 0 10px 4px 14px; font-size: 0.75rem; font-weight: 700; color: var(--texte-gris); }
+    .bs-footer { position: fixed; left: 0; right: 0; bottom: 76px; z-index: 60; pointer-events: none; }
+    .bs-footer > div { pointer-events: auto; max-width: 868px; margin: 0 auto; background: var(--vert-fonce); color: #fff; padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 8px; box-shadow: var(--ombre-flottante); }
+    @media (max-width: 900px) { .bs-footer > div { margin: 0 12px; } }
+    @media (max-width: 520px) {
+      .bs-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .bs-row > :first-child { grid-column: 1 / -1; }
+      .bs-head { display: none; }
+    }
+    .flash { animation: flashOk 1.6s ease; }
+    @keyframes flashOk { from { background: var(--vert-clair); } to { background: var(--blanc-pur); } }
 
     /* Personnalisation de la scrollbar */
     ::-webkit-scrollbar { width: 8px; }
@@ -165,45 +194,68 @@
   </div>
 </header>
 
-<button class="btn btn-warning" onclick="App.confirmMergeDuplicateSpecies()" title="Fusionne automatiquement les espèces en double">
-  <i class="fas fa-compress-arrows-alt"></i> Nettoyer et fusionner les doublons
-</button>
-
 <div id="modal-github" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
       <h3><i class="fab fa-github"></i> Sync GitHub</h3>
       <button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
     </div>
-    <div style="background:#f0fdf4; border-radius:8px; padding:12px; margin-bottom:16px; font-size:0.85rem; color:var(--vert-fonce);">
-      <strong><i class="fas fa-info-circle"></i> Comment obtenir un token ?</strong><br>
-      GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token → coche <strong>repo</strong> → copie le token
+    <div id="gh-status" style="min-height:24px; font-size:0.9rem; margin-bottom:12px;"></div>
+    <div id="gh-force" style="gap:8px; margin-bottom:14px;">
+      <button class="btn btn-sm btn-secondary" style="flex:1" onclick="GitHub.decide('remote')"><i class="fas fa-cloud-download-alt"></i> Tout reprendre de GitHub</button>
+      <button class="btn btn-sm btn-secondary" style="flex:1" onclick="GitHub.decide('local')"><i class="fas fa-cloud-upload-alt"></i> Imposer cet appareil</button>
     </div>
-    <div class="form-group">
-      <label class="form-label">Nom d'utilisateur GitHub</label>
-      <input id="gh-username" class="form-input" placeholder="ex: monpseudo">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Nom du repository (privé)</label>
-      <input id="gh-repo" class="form-input" placeholder="ex: ma-grainotheque">
-    </div>
-    <div class="form-group">
-      <label class="form-label">Personal Access Token</label>
-      <input id="gh-token" class="form-input" type="password" placeholder="ghp_xxxxxxxxxxxx">
-    </div>
-    <div id="gh-status" style="min-height:24px; font-size:0.85rem; margin-bottom:12px;"></div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-secondary" style="flex:1" onclick="GitHub.testConnection()"><i class="fas fa-plug"></i> Tester</button>
-      <button class="btn btn-primary" style="flex:1" onclick="GitHub.saveConfig()"><i class="fas fa-save"></i> Enregistrer</button>
-    </div>
-    <div style="margin-top:12px; display:flex; gap:8px;">
-      <button class="btn btn-secondary" style="flex:1" onclick="GitHub.pull()"><i class="fas fa-cloud-download-alt"></i> Charger depuis GitHub</button>
-      <button class="btn btn-primary" style="flex:1" onclick="GitHub.push()"><i class="fas fa-cloud-upload-alt"></i> Envoyer vers GitHub</button>
-    </div>
+    <details id="gh-config" style="margin-bottom:14px">
+      <summary style="font-weight:700; cursor:pointer; margin-bottom:12px">Connexion au dépôt</summary>
+      <div style="background:#f0fdf4; border-radius:8px; padding:12px; margin-bottom:16px; font-size:0.85rem; color:var(--vert-fonce);">
+        <strong>Token :</strong> GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token. Choisis <strong>Only select repositories</strong> avec le seul dépôt des données, puis <strong>Contents : Read and write</strong>. Un token « classic » marche aussi, mais il ouvre tous tes dépôts.
+      </div>
+      <div class="form-group"><label class="form-label">Nom d'utilisateur GitHub</label><input id="gh-username" class="form-input" placeholder="ex: monpseudo"></div>
+      <div class="form-group"><label class="form-label">Nom du repository (privé)</label><input id="gh-repo" class="form-input" placeholder="ex: ma-grainotheque"></div>
+      <div class="form-group"><label class="form-label">Personal Access Token</label><input id="gh-token" class="form-input" type="password"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" style="flex:1" onclick="GitHub.testConnection()"><i class="fas fa-plug"></i> Tester</button>
+        <button class="btn btn-primary" style="flex:1" onclick="GitHub.saveConfig()"><i class="fas fa-save"></i> Enregistrer</button>
+      </div>
+    </details>
+    <div id="backup-list"></div>
   </div>
 </div>
 
+<div id="modal-sync-choice" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3>Synchronisation : à toi de choisir</h3>
+      <button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="sync-choice-body"></div>
+  </div>
+</div>
 
+<div id="modal-group" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 id="group-title">Modifier en groupe</h3>
+      <button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--texte-gris); margin-bottom:12px">Un champ laissé vide n'est pas modifié.</p>
+    <label style="display:flex; gap:8px; font-weight:700; margin-bottom:6px; cursor:pointer"><input type="checkbox" id="group-all" checked onchange="document.querySelectorAll('.group-var').forEach(c => c.checked = this.checked)"> Toutes les variétés</label>
+    <div id="group-vars" style="max-height:170px; overflow-y:auto; border:2px solid var(--bordure-douce); border-radius:8px; padding:10px; margin-bottom:14px"></div>
+    <div class="form-group"><label class="form-label">Cycle / durée de conservation (années)</label><input id="group-cycle" class="form-input" type="number" min="1" placeholder="Inchangé"></div>
+    <label style="display:flex; gap:8px; align-items:flex-start; font-size:0.9rem; margin:-6px 0 16px; cursor:pointer"><input type="checkbox" id="group-exp" style="margin-top:4px"> Recalculer aussi l'expiration des lots existants (production + cycle)</label>
+    <label class="form-label">Seuils d'alerte</label>
+    <div style="display:flex; gap:8px; margin-bottom:16px">
+      <label style="flex:1; font-size:0.85rem">gr<input id="group-min-gr" class="form-input" type="number" step="any" placeholder="="></label>
+      <label style="flex:1; font-size:0.85rem">unités<input id="group-min-seeds" class="form-input" type="number" step="any" placeholder="="></label>
+      <label style="flex:1; font-size:0.85rem">sachets<input id="group-min-packets" class="form-input" type="number" step="any" placeholder="="></label>
+    </div>
+    <div style="display:flex; gap:8px; margin-bottom:16px">
+      <label style="flex:1; font-size:0.85rem">Renouvellement<select id="group-mode" class="form-select"><option value="">Inchangé</option><option value="produce">Production maison</option><option value="buy">Achat</option></select></label>
+      <label style="flex:1; font-size:0.85rem">Alertes<select id="group-track" class="form-select"><option value="">Inchangé</option><option value="on">Activées</option><option value="off">Désactivées</option></select></label>
+    </div>
+    <button class="btn btn-primary" style="width:100%" onclick="App.handleGroupEdit()"><i class="fas fa-check"></i> Appliquer</button>
+  </div>
+</div>
 
 <main>
   <div id="view-dashboard" class="view-section active">
@@ -241,18 +293,24 @@
   </div>
 
   <div id="view-species" class="view-section">
-    <div id="species-list" style="padding-bottom: 140px;"></div>
+    <input id="species-search" class="form-input" placeholder="🔍 Trouver une variété ou une espèce" autocomplete="off" oninput="App.renderSpeciesList()" style="margin-bottom:14px; background:var(--blanc-pur)">
+    <div id="species-list"></div>
+    <div style="text-align:center; margin:24px 0 90px"><button class="btn btn-secondary btn-sm" onclick="App.confirmMergeDuplicateSpecies()"><i class="fas fa-compress-arrows-alt"></i> Fusionner les espèces en double</button></div>
     <button class="btn btn-primary btn-float" onclick="UI.openModal('modal-species')"><i class="fas fa-plus"></i></button>
   </div>
 
   <div id="view-varieties" class="view-section" style="padding-bottom: 80px;">
     <button class="btn btn-secondary btn-sm" onclick="App.navigate('view-species')" style="margin-bottom:16px"><i class="fas fa-arrow-left"></i> Retour aux espèces</button>
-    <h2 id="variety-page-title" style="margin-bottom:16px;color:var(--vert-fonce)">Variétés</h2>
+    <h2 id="variety-page-title" style="margin-bottom:12px;color:var(--vert-fonce)">Variétés</h2>
+    <button class="btn btn-primary" onclick="BatchStock.open(App.currentSpeciesId)" style="width:100%; margin-bottom:16px"><i class="fas fa-layer-group"></i> Saisir les stocks de cette espèce</button>
+    <button class="btn btn-secondary btn-sm" onclick="UI.openGroupEdit()" style="width:100%; margin:-6px 0 16px"><i class="fas fa-sliders-h"></i> Modifier les variétés en groupe</button>
     <div id="varieties-list"></div>
     <button class="btn btn-primary btn-float" onclick="UI.openVarietyModal()"><i class="fas fa-plus"></i></button>
   </div>
 
   <div id="view-stocks" class="view-section">
+
+    <button class="btn btn-primary" onclick="BatchStock.open()" style="width:100%; margin-bottom:12px"><i class="fas fa-layer-group"></i> Saisie en lot</button>
 
     <!-- Stats stocks -->
     <div id="stock-stats" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap:10px; margin-bottom:12px;"></div>
@@ -291,6 +349,38 @@
     <div id="stocks-list" style="padding-bottom:20px;"></div>
   </div>
 
+  <div id="view-batch-stock" class="view-section">
+    <button class="btn btn-secondary btn-sm" onclick="BatchStock.back()" style="margin-bottom:12px"><i class="fas fa-arrow-left"></i> Retour</button>
+    <div class="card" style="border-left:none; padding:14px; margin-bottom:4px;">
+      <div style="font-weight:700; color:var(--vert-fonce); margin-bottom:8px;">Commun à tous les lots saisis</div>
+      <div class="bs-common">
+        <label>Année de prod.<input id="bs-prod" class="form-input" type="number" inputmode="numeric" onchange="BatchStock.setCommon('prod', this.value)"></label>
+        <label>Unité par défaut<select id="bs-unit" class="form-select" onchange="BatchStock.setCommon('unit', this.value)"><option value="gr">gr</option><option value="graines">unités</option><option value="sachets">sachets</option></select></label>
+        <label>Origine<select id="bs-origine" class="form-select" onchange="BatchStock.setCommon('origine', this.value)"><option value="produce">🌱 Autoproduction</option><option value="buy">🛒 Achat</option><option value="gift">🎁 Don / Échange</option></select></label>
+        <label id="bs-fournisseur-group">Fournisseur<input id="bs-fournisseur" class="form-input" oninput="BatchStock.setCommon('fournisseur', this.value)"></label>
+        <label>Note<input id="bs-notes" class="form-input" placeholder="Ex : boîte 3" oninput="BatchStock.setCommon('notes', this.value)"></label>
+      </div>
+      <label id="bs-close-group" style="display:flex; gap:8px; align-items:flex-start; margin-top:12px; font-size:0.88rem; cursor:pointer;">
+        <input id="bs-close" type="checkbox" onchange="BatchStock.setCommon('closeProd', this.checked)" style="width:18px; height:18px; flex-shrink:0; margin-top:1px; accent-color:var(--vert-principal)">
+        <span id="bs-close-label"></span>
+      </label>
+    </div>
+    <div class="bs-tools">
+      <div class="bs-tools-row">
+        <input id="bs-search" class="form-input" style="flex:2" placeholder="🔍 Variété" autocomplete="off" enterkeyhint="next" oninput="BatchStock.renderList()" onkeydown="BatchStock.onSearchKey(event)">
+        <select id="bs-species" class="form-select" style="flex:1" onchange="BatchStock.renderList()"></select>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;" id="bs-pills"></div>
+    </div>
+    <div id="bs-list"></div>
+    <div class="bs-footer"><div>
+      <span id="bs-count" style="flex:1; font-weight:700; font-size:0.9rem;"></span>
+      <button id="bs-clear" class="btn btn-sm" style="background:rgba(255,255,255,0.15); color:#fff;" onclick="BatchStock.clear()">Vider</button>
+      <button id="bs-undo" class="btn btn-sm" style="background:rgba(255,255,255,0.15); color:#fff;" onclick="BatchStock.undo()"><i class="fas fa-undo"></i> Annuler</button>
+      <button id="bs-save" class="btn btn-sm" style="background:#fff; color:var(--vert-fonce);" onclick="BatchStock.save()"><i class="fas fa-check"></i> Enregistrer</button>
+    </div></div>
+  </div>
+
   <div id="view-production" class="view-section">
 
     <!-- Statistiques production -->
@@ -322,6 +412,7 @@
       </div>
     </div>
 
+    <div id="prod-obsolete"></div>
     <div id="production-list" style="padding-bottom: 140px;"></div>
     <button class="btn btn-primary btn-float" onclick="UI.openModal('modal-production')"><i class="fas fa-plus"></i></button>
   </div>
@@ -455,6 +546,8 @@
   <button id="nav-planning" class="nav-item" onclick="App.navigate('view-planning')"><i class="fas fa-calendar-check"></i><span>Planning</span></button>
 </nav>
 
+<div id="toast" role="status" aria-live="polite"></div>
+
 <div id="modal-species" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -479,8 +572,13 @@
     <input type="hidden" id="var-id">
     <input type="hidden" id="var-spId">
     <div class="form-group"><label class="form-label">Nom de la variété</label><input id="var-name" class="form-input" placeholder="Ex: Cœur de Bœuf"></div>
-    <div class="form-group"><label class="form-label">Cycle de renouvellement (années)</label><input id="var-cycle" class="form-input" type="number" value="3"></div>
-    <div class="form-group"><label class="form-label">Seuil de stock minimum (Quantité)</label><input id="var-minStockQty" class="form-input" type="number" value="5" step="1"></div>
+    <div class="form-group"><label class="form-label">Cycle / durée de conservation (années)</label><input id="var-cycle" class="form-input" type="number" value="3"></div>
+    <div class="form-group"><label class="form-label">Stock minimum avant alerte</label>
+      <div style="display:flex; gap:8px">
+        <label style="flex:1; font-size:0.85rem">gr<input id="var-minStockQty" class="form-input" type="number" step="any"></label>
+        <label style="flex:1; font-size:0.85rem">ou unités<input id="var-minSeeds" class="form-input" type="number" step="any"></label>
+        <label style="flex:1; font-size:0.85rem">ou sachets<input id="var-minPackets" class="form-input" type="number" step="any"></label>
+      </div></div>
     <div class="form-group"><label class="form-label">Mode de renouvellement</label>
       <select id="var-mode" class="form-select"><option value="produce">Production maison</option><option value="buy">Achat</option></select>
     </div>
@@ -495,22 +593,22 @@
   </div>
 </div>
 
-<div id="modal-stock" class="modal-overlay">
+<div id="modal-stock" class="modal-overlay" onkeydown="if(event.key==='Enter' && event.target.tagName==='INPUT'){event.preventDefault();App.handleStockSubmit();}">
   <div class="modal-content">
     <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <h3>Gérer le Lot (Stock)</h3>
+      <h3 id="stock-modal-title">Gérer le Lot (Stock)</h3>
       <button class="btn btn-sm btn-secondary" style="border-radius:50%; width:32px; height:32px; padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
     </div>
     <input type="hidden" id="stock-id"><input type="hidden" id="stock-varId">
     <div style="display:flex; gap:10px;">
-      <div class="form-group" style="flex:2"><label class="form-label">Quantité</label><input id="stock-qty" class="form-input" type="number" step="0.1"></div>
+      <div class="form-group" style="flex:2"><label class="form-label">Quantité</label><input id="stock-qty" class="form-input" type="number" step="any" inputmode="decimal"></div>
       <div class="form-group" style="flex:1"><label class="form-label">Unité</label>
         <select id="stock-unit" class="form-select"><option value="gr">gr</option><option value="graines">unités</option><option value="sachets">sachets</option></select>
       </div>
     </div>
     <div style="display:flex; gap:10px;">
-      <div class="form-group" style="flex:1"><label class="form-label">Année Prod.</label><input id="stock-prod" class="form-input" type="number" value=""></div>
-      <div class="form-group" style="flex:1"><label class="form-label">Année Exp.</label><input id="stock-exp" class="form-input" type="number" value=""></div>
+      <div class="form-group" style="flex:1"><label class="form-label">Année Prod.</label><input id="stock-prod" class="form-input" type="number" value="" oninput="UI.syncStockExp()"></div>
+      <div class="form-group" style="flex:1"><label class="form-label">Année Exp.</label><input id="stock-exp" class="form-input" type="number" value="" oninput="this.dataset.manual='1'"></div>
     </div>
     <div class="form-group"><label class="form-label">Notes</label><input id="stock-notes" class="form-input" placeholder="Emplacement, observations..."></div>
     <div style="display:flex; gap:10px;">
@@ -527,7 +625,7 @@
         <input id="stock-fournisseur" class="form-input" placeholder="Ex: Kokopelli, Germinance...">
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%" onclick="App.handleStockSubmit()"><i class="fas fa-check"></i> Ajouter au stock</button>
+    <button class="btn btn-primary" style="width:100%" onclick="App.handleStockSubmit()"><i class="fas fa-check"></i> Enregistrer le lot</button>
   </div>
 </div>
 
@@ -572,7 +670,8 @@
       <h3>Suivi de Production</h3>
       <button class="btn btn-sm btn-secondary" style="border-radius:50%; width:32px; height:32px; padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
     </div>
-    <input type="hidden" id="prod-id"><input type="hidden" id="prod-varId">
+    <input type="hidden" id="prod-id">
+    <div class="form-group" id="prod-var-group"><label class="form-label">Variété</label><select id="prod-varId" class="form-select"></select></div>
     <div style="display:flex; gap:10px;">
       <div class="form-group" style="flex:1"><label class="form-label">Année</label><input id="prod-year" class="form-input" type="number" value=""></div>
       <div class="form-group" style="flex:1"><label class="form-label">Nb de plants</label><input id="prod-plants" class="form-input" type="number" placeholder="Ex: 10"></div>
@@ -727,6 +826,9 @@
  */
 function esc(v){if(v==null)return '';return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
+// Minuscules, sans accents ni ligatures : « coeur » trouve « Cœur »
+function normText(v){return String(v==null?'':v).toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/’/g,"'").normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();}
+
 const App = {
   // --- 1. ÉTAT ET DONNÉES ---
   data: { 
@@ -741,6 +843,8 @@ const App = {
   currentAlertTab: 'produce',
   currentSpeciesId: null,
   DEFAULT_MIN_STOCK_QTY: 5,
+  AUTO_SUPPLIER: 'AUTO (Stock Critique)',
+  BACKUP_PREFIX: 'seedGuardianData_backup_',
 
   // Constantes de conversion (Graines -> Grammes)
   SEED_CONVERSION_RATES: {
@@ -781,7 +885,56 @@ const App = {
   },
 
   saveAll() {
-    localStorage.setItem('seedGuardianData', JSON.stringify(this.data));
+    const json = JSON.stringify(this.data);
+    try { localStorage.setItem('seedGuardianData', json); return; } catch(e) { /* plein */ }
+    // Mémoire du navigateur pleine : on sacrifie les sauvegardes, jamais les données
+    this.backupKeys().forEach(k => localStorage.removeItem(k));
+    try { localStorage.setItem('seedGuardianData', json); }
+    catch(e) { alert('Stockage du navigateur plein : la dernière modification n\'est PAS enregistrée. Exportez une sauvegarde JSON maintenant.'); }
+  },
+
+  // Renvoie les données complétées, ou null si ce n'est pas une grainothèque
+  normalizeData(d) {
+    if (!d || typeof d !== 'object' || !['species', 'varieties', 'stocks'].every(k => Array.isArray(d[k]))) return null;
+    ['wishlist', 'productions', 'plannings'].forEach(k => { if (!Array.isArray(d[k])) d[k] = []; });
+    return Merge.COLLS.every(k => d[k].every(x => x && x.id !== undefined)) ? d : null;
+  },
+
+  // --- Sauvegardes automatiques (5 dernières, sur cet appareil) ---
+  backupKeys() { return Object.keys(localStorage).filter(k => k.startsWith(this.BACKUP_PREFIX)).sort(); },
+  backup(reason = '') {
+    const keys = this.backupKeys();
+    while (keys.length >= 5) localStorage.removeItem(keys.shift());
+    const key = this.BACKUP_PREFIX + new Date().toISOString() + (reason ? '|' + reason : ''), json = JSON.stringify(this.data);
+    for (;;) {
+      try { localStorage.setItem(key, json); return true; }
+      catch(e) { if (!keys.length) return false; localStorage.removeItem(keys.shift()); }
+    }
+  },
+  renderBackups() {
+    const rows = this.backupKeys().reverse().map(k => {
+      const [date, reason] = k.slice(this.BACKUP_PREFIX.length).split('|');
+      let n = '';
+      try { const d = JSON.parse(localStorage.getItem(k)); n = `${d.varieties.length} variétés, ${d.stocks.length} lots`; } catch(e) { return ''; }
+      return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--bordure-douce); font-size:0.88rem"><span>${new Date(date).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}${reason ? ' · ' + esc(reason) : ''}<br><span style="color:var(--texte-gris)">${n}</span></span><button class="btn btn-sm btn-secondary" data-key="${esc(k)}" onclick="App.restoreBackup(this.dataset.key)">Restaurer</button></div>`;
+    }).join('');
+    document.getElementById('backup-list').innerHTML = rows ? `<details><summary style="font-weight:700; cursor:pointer; margin-bottom:6px">Sauvegardes automatiques de cet appareil</summary>${rows}</details>` : '';
+  },
+  restoreBackup(key) {
+    let d = null;
+    try { d = this.normalizeData(JSON.parse(localStorage.getItem(key))); } catch(e) { /* illisible */ }
+    if (!d) return alert('Sauvegarde illisible.');
+    if (!confirm('Remplacer les données actuelles par cette sauvegarde ? L\'état actuel est sauvegardé avant.')) return;
+    this.replaceData(d, 'avant restauration');
+    UI.closeModals();
+    UI.toast('Sauvegarde restaurée.');
+  },
+  replaceData(d, reason) {
+    this.backup(reason);
+    this.data = d;
+    this.saveAll();
+    this.renderAll();
+    this.refreshActiveView();
   },
 
   // Render uniquement les vues actives après une action
@@ -800,7 +953,9 @@ const App = {
     const stored = localStorage.getItem('seedGuardianData');
     if (stored) {
       try { 
-        this.data = JSON.parse(stored);
+        const parsed = this.normalizeData(JSON.parse(stored));
+        if (!parsed) throw new Error('structure inattendue');
+        this.data = parsed;
         // Migration : ajouter origine/fournisseur aux lots existants
         this.data.stocks.forEach(s => {
           if (!s.origine) {
@@ -823,7 +978,9 @@ const App = {
           }
         });
       } catch(e) { 
-        console.warn('Erreur lors de la lecture du LocalStorage', e); 
+        console.warn('Erreur lors de la lecture du LocalStorage', e);
+        localStorage.setItem('seedGuardianData_illisible', stored);
+        alert('Les données de cet appareil sont illisibles. Une copie est conservée. Rechargez depuis GitHub ou importez une sauvegarde JSON.');
       }
     }
   },
@@ -956,7 +1113,7 @@ const App = {
         new Date(p.sowingDate).toLocaleDateString('fr-FR'),
         p._sp ? p._sp.name : '?',
         p._v ? p._v.name : '?',
-        p.seedsQty ? `${p.seedsQty} gr.` : (p.weightQty ? `${p.weightQty} gr` : '?'),
+        p.seedsQty ? `${p.seedsQty} graines` : (p.weightQty ? `${p.weightQty} gr` : '?'),
         `${p.expectedPlants || 0}`,
         p.transplantDate ? new Date(p.transplantDate).toLocaleDateString('fr-FR') : '-',
         (statusLabels[p.status] || p.status) + (isLate ? ' ⚠' : ''),
@@ -975,7 +1132,7 @@ const App = {
         0: { cellWidth: 20 },
         1: { fontStyle: 'bold', textColor: [27, 67, 50], cellWidth: 25 },
         2: { cellWidth: 30 },
-        3: { cellWidth: 15, halign: 'center' },
+        3: { cellWidth: 19, halign: 'center' },
         4: { cellWidth: 15, halign: 'center' },
         5: { cellWidth: 20 },
         6: { cellWidth: 18 },
@@ -997,22 +1154,14 @@ const App = {
     const file = input.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = async e => {
-      try { 
-        this.data = JSON.parse(e.target.result);
-        this.saveAll();
-        UI.toast('Données importées avec succès !'); 
-        this.renderAll();
-        // Rafraîchir le SHA avant le push pour éviter le conflit 422
-        const cfg = GitHub.getConfig();
-        if (cfg) {
-          clearTimeout(GitHub._saveTimeout); // annule le push auto déclenché par saveAll
-          await GitHub.refreshSha(cfg);
-          GitHub.push();
-        }
-      } catch(err) { 
-        alert('Erreur lors de la lecture du fichier JSON.'); 
-      }
+    reader.onload = e => {
+      input.value = '';
+      let d = null;
+      try { d = this.normalizeData(JSON.parse(e.target.result)); } catch(err) { /* pas du JSON */ }
+      if (!d) return alert("Ce fichier n'est pas une sauvegarde du Gardien des Graines. Rien n'a été modifié.");
+      if (!confirm(`Remplacer les données actuelles (${this.data.varieties.length} variétés, ${this.data.stocks.length} lots) par ce fichier (${d.varieties.length} variétés, ${d.stocks.length} lots) ?\n\nL'état actuel est sauvegardé avant.`)) return;
+      this.replaceData(d, 'avant import');
+      UI.toast('Données importées.');
     };
     reader.readAsText(file, 'UTF-8');
   },
@@ -1023,7 +1172,7 @@ const App = {
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     
     document.getElementById(viewId).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
     
     const navId = viewId.replace('view-', 'nav-'); 
     const navEl = document.getElementById(navId); 
@@ -1032,16 +1181,39 @@ const App = {
     const titles = {
       'view-dashboard': 'Accueil',
       'view-species': 'Mes Espèces',
+      'view-varieties': 'Variétés',
       'view-stocks': 'Tous les Stocks',
       'view-production': 'Productions',
       'view-wishlist': 'Ma Wishlist',
       'view-alerts': 'Alertes',
-      'view-planning': 'Planning Semis'
+      'view-planning': 'Planning Semis',
+      'view-batch-stock': 'Saisie en lot'
     };
     if (titles[viewId]) document.getElementById('page-title').innerText = titles[viewId];
     
     if (viewId === 'view-dashboard') this.renderDashboard();
     if (viewId === 'view-alerts') { this.computeAlerts(); UI.renderAlerts(); }
+    // Listes reconstruites à l'ouverture : elles reflètent toujours les dernières modifications
+    if (viewId === 'view-species') this.renderSpeciesList();
+    if (viewId === 'view-stocks') this.renderStocksList();
+    if (viewId === 'view-production') this.renderProductionList();
+    if (viewId === 'view-wishlist') this.renderWishlist();
+    if (viewId === 'view-planning') this.renderPlanningList();
+  },
+
+  // Rafraîchit la vue affichée sans en changer et sans perdre la position de défilement
+  refreshActiveView() {
+    const view = document.querySelector('.view-section.active')?.id;
+    const y = window.scrollY;
+    if (view === 'view-dashboard') this.renderDashboard();
+    if (view === 'view-species') this.renderSpeciesList();
+    if (view === 'view-varieties' && this.currentSpeciesId) this._fillVarieties(this.currentSpeciesId);
+    if (view === 'view-stocks') this.renderStocksList();
+    if (view === 'view-production') this.renderProductionList();
+    if (view === 'view-wishlist') this.renderWishlist();
+    if (view === 'view-planning') this.renderPlanningList();
+    if (view === 'view-alerts') this.computeAlerts();
+    window.scrollTo(0, y);
   },
 
   switchAlertTab(tab) {
@@ -1101,92 +1273,79 @@ const App = {
     otherInput.oninput = originalOnInput;
   },
 
+  // Un seuil par unité. Le stock couvre le besoin quand la somme des (quantité / seuil) atteint 1 :
+  // 3 gr sur 5 + 1 sachet sur 1 = 160 %. On n'additionne jamais des grammes et des sachets.
+  minOf(v, unit) {
+    if (unit === 'sachets') return parseFloat(v?.minPackets) || 1;
+    const gr = parseFloat(v?.minStockQty) || this.DEFAULT_MIN_STOCK_QTY;
+    return unit === 'graines' ? (parseFloat(v?.minSeeds) || gr) : gr;
+  },
+  unitText(qty, unit) {
+    const q = Math.round(qty * 1000) / 1000, s = Math.abs(q) >= 2 ? 's' : '';
+    return `${String(q).replace('.', ',')} ${unit === 'graines' ? 'unité' + s : unit === 'sachets' ? 'sachet' + s : unit}`;
+  },
+  stockText(list) {
+    const sum = {};
+    list.forEach(s => { sum[s.unit] = (sum[s.unit] || 0) + (parseFloat(s.qty) || 0); });
+    return Object.entries(sum).map(([u, q]) => this.unitText(q, u)).join(' + ');
+  },
+
   getValidStockInfo(varId) {
-    const currentYear = new Date().getFullYear();
-    const vStocks = this.data.stocks.filter(s => s.varId === varId);
+    const currentYear = new Date().getFullYear(), v = this.varById(varId);
+    const valid = this.data.stocks.filter(s => s.varId === varId && parseInt(s.exp) >= currentYear && parseFloat(s.qty) > 0);
+    const cover = list => list.reduce((n, s) => n + parseFloat(s.qty) / this.minOf(v, s.unit), 0);
+    const prods = valid.map(s => parseInt(s.prod)).filter(Boolean);
+    return {
+      hasValidStock: valid.length > 0,
+      coverage: cover(valid),
+      coverageAfterExpiry: cover(valid.filter(s => parseInt(s.exp) > currentYear)),
+      text: this.stockText(valid),
+      minExpYear: valid.length ? Math.min(...valid.map(s => parseInt(s.exp))) : null,
+      oldestValidProdYear: prods.length ? Math.min(...prods) : null
+    };
+  },
+  isEnough(c) { return c >= 1 - 1e-9; },
 
-    let totalValidQty = 0;
-    let soonExpiringQty = 0;   
-    let minExpYear = null;     
-    let hasExpiringSoon = false;
-    let oldestValidProdYear = null;
-
-    vStocks.forEach(s => {
-        const qty = parseFloat(s.qty) || 0;
-        const expYear = parseInt(s.exp);
-        const prodYear = parseInt(s.prod) || null;
-
-        if (!isNaN(expYear) && expYear >= currentYear && qty > 0) {
-            totalValidQty += qty;
-            if (expYear === currentYear) {
-                hasExpiringSoon = true;
-                soonExpiringQty += qty;
-            }
-            if (minExpYear === null || expYear < minExpYear) {
-                minExpYear = expYear;
-            }
-            if (prodYear !== null) {
-                if (oldestValidProdYear === null || prodYear < oldestValidProdYear) {
-                    oldestValidProdYear = prodYear;
-                }
-            }
-        }
+  // Faut-il produire cette variété pour l'année visée ?
+  needsProduction(v, targetYear) {
+    if (this.data.stocks.some(s => s.varId === v.id && parseInt(s.exp) > targetYear && this.isEnough(parseFloat(s.qty) / this.minOf(v, s.unit)))) return false;
+    const info = this.getValidStockInfo(v.id);
+    if (!info.hasValidStock || !this.isEnough(info.coverage)) return true;
+    return info.oldestValidProdYear !== null && new Date().getFullYear() - info.oldestValidProdYear >= (parseInt(v.renewalCycle) || 3) - 1;
+  },
+  // Production créée d'office et jamais touchée
+  isBlankProduction(p) { return p.status === 'planned' && (p.plants === null || p.plants === undefined) && !p.stockAdded && !(parseFloat(p.harvestQty) > 0); },
+  obsoleteProductions() {
+    const ty = this.getTargetPlanningYear();
+    return this.data.productions.filter(p => {
+      const v = this.varById(p.varId);
+      return v && parseInt(p.year) >= ty && this.isBlankProduction(p) && !this.needsProduction(v, ty);
     });
-
-    return { totalValidQty, soonExpiringQty, minExpYear, hasExpiringSoon, oldestValidProdYear, hasValidStock: totalValidQty > 0 };
+  },
+  removeObsoleteProductions() {
+    const list = this.obsoleteProductions();
+    if (!list.length || !confirm(`Retirer ${list.length} production(s) vide(s) dont le stock est désormais suffisant ?\n\n${list.map(p => `${this.varById(p.varId).name} (${p.year})`).join(', ')}`)) return;
+    this.backup('avant nettoyage des productions');
+    const ids = new Set(list.map(p => p.id));
+    this.data.productions = this.data.productions.filter(p => !ids.has(p.id));
+    this.saveAll();
+    this.renderProductionList();
+    UI.toast(`${ids.size} production(s) retirée(s).`);
   },
 
   checkAutoPlanning() {
     const targetYear = this.getTargetPlanningYear();
-    const currentYear = new Date().getFullYear();
+    const planned = new Set(this.data.productions.filter(p => parseInt(p.year) >= targetYear && parseInt(p.year) <= targetYear + 1).map(p => p.varId));
     let plannedCount = 0;
-
     this.data.varieties.forEach(v => {
-        if (v.disableTracking === true || v.renewalMode !== 'produce') return;
-
-        const existingFutureProd = this.data.productions.find(p => p.varId === v.id && parseInt(p.year) >= targetYear && parseInt(p.year) <= targetYear + 1);
-        if (existingFutureProd) return;
-
-        const stockInfo = this.getValidStockInfo(v.id);
-        const minQty = parseFloat(v.minStockQty) || this.DEFAULT_MIN_STOCK_QTY;
-
-        let needsProduction = false;
-        const hasSufficientSingleLotAfterTarget = this.data.stocks.some(s => s.varId === v.id && parseFloat(s.qty) >= minQty && parseInt(s.exp) > targetYear);
-        
-        if (hasSufficientSingleLotAfterTarget) {
-            needsProduction = false;
-        } else if (!stockInfo.hasValidStock) {
-            needsProduction = true;
-        } else if (stockInfo.totalValidQty < minQty) {
-            needsProduction = true;
-        } else {
-            if (stockInfo.oldestValidProdYear !== null) {
-                const yearsOld = currentYear - stockInfo.oldestValidProdYear;
-                const cycle = parseInt(v.renewalCycle) || 3;
-                if (yearsOld >= cycle - 1) {
-                    needsProduction = true;
-                }
-            }
-        }
-
-        if (needsProduction) {
-            this.data.productions.push({
-                id: this.generateId(),
-                varId: v.id,
-                year: targetYear,
-                plants: null,
-                status: 'planned',
-                harvestQty: 0,
-                harvestUnit: 'gr',
-                stockAdded: false
-            });
-            plannedCount++;
-        }
+      if (v.disableTracking === true || v.renewalMode !== 'produce' || planned.has(v.id) || !this.needsProduction(v, targetYear)) return;
+      // Identifiant fixe : deux appareils créent la même fiche, pas un doublon
+      this.data.productions.push({ id: `auto-${v.id}-${targetYear}`, varId: v.id, year: targetYear, plants: null, status: 'planned', harvestQty: 0, harvestUnit: 'gr', stockAdded: false });
+      plannedCount++;
     });
-
     if (plannedCount > 0) {
-        const yearMsg = targetYear > new Date().getFullYear() ? ` pour ${targetYear}` : '';
-        UI.toast(`${plannedCount} production(s) planifiée(s)${yearMsg}.`);
+      this.saveAll();
+      UI.toast(`${plannedCount} production(s) planifiée(s) pour ${targetYear}.`);
     }
   },
 
@@ -1194,25 +1353,23 @@ const App = {
     const currentYear = new Date().getFullYear();
     const alertsProduce = [];
     const alertsBuy = [];
+    const wishAdded = [];
+    let wishRemoved = 0;
 
     this.data.varieties.forEach(v => {
       if (v.disableTracking === true) return;
 
       const spName = this.spById(v.spId)?.name || "?";
-      const minQty = parseFloat(v.minStockQty) || this.DEFAULT_MIN_STOCK_QTY;
       const stockInfo = this.getValidStockInfo(v.id);
 
       let status = "ok", reason = "";
 
       if (!stockInfo.hasValidStock) {
         status = "urgent"; reason = "Aucun stock valide !";
-      } else if (stockInfo.totalValidQty < minQty) {
-        status = "urgent"; reason = `Stock faible : ${stockInfo.totalValidQty.toFixed(1)} < ${minQty}`;
-      } else {
-        const qtyAfterSoonExpiry = stockInfo.totalValidQty - (stockInfo.soonExpiringQty || 0);
-        if (stockInfo.soonExpiringQty > 0 && qtyAfterSoonExpiry < minQty) {
-          status = "warning"; reason = "Perte de lots cette année : risque de pénurie";
-        }
+      } else if (!this.isEnough(stockInfo.coverage)) {
+        status = "urgent"; reason = `Stock faible : ${stockInfo.text} (${Math.floor(stockInfo.coverage * 100)} % du seuil)`;
+      } else if (!this.isEnough(stockInfo.coverageAfterExpiry)) {
+        status = "warning"; reason = "Lots expirant cette année : risque de pénurie";
       }
 
       if (status === "ok" && v.renewalMode === 'produce') {
@@ -1233,15 +1390,29 @@ const App = {
           if (status === 'urgent') {
             const alreadyInWishlist = this.data.wishlist.some(w => w.species === spName && w.variety === v.name && !w.ordered);
             if (!alreadyInWishlist) {
-              this.data.wishlist.push({ id: this.generateId(), species: spName, variety: v.name, supplier: 'AUTO (Stock Critique)', price: '?', ordered: false });
-              this.saveAll();
-              this.renderWishlist();
-              UI.toast(`⚠️ ${spName} - ${v.name} ajouté à la Wishlist (stock critique)`);
+              const autoId = `auto-${v.id}`;
+              this.data.wishlist.push({ id: this.data.wishlist.some(w => w.id === autoId) ? this.generateId() : autoId, species: spName, variety: v.name, supplier: this.AUTO_SUPPLIER, price: '?', ordered: false, varId: v.id });
+              wishAdded.push(v.name);
             }
           }
         }
       }
     });
+
+    // Souhaits ajoutés d'office dont la variété n'est plus en stock critique : retirés
+    const critical = new Set(alertsBuy.filter(a => a.level === 'urgent').map(a => a.speciesName + '|' + a.variety.name));
+    const known = new Set(this.data.varieties.map(v => (this.spById(v.spId)?.name || '?') + '|' + v.name));
+    const wishes = this.data.wishlist.filter(w => {
+      const k = w.species + '|' + w.variety;
+      return !(w.supplier === this.AUTO_SUPPLIER && !w.ordered && known.has(k) && !critical.has(k));
+    });
+    wishRemoved = this.data.wishlist.length - wishes.length;
+    if (wishAdded.length || wishRemoved) {
+      this.data.wishlist = wishes;
+      this.saveAll();
+      this.renderWishlist();
+      if (wishAdded.length) UI.toast(`⚠️ Ajouté aux Souhaits : ${wishAdded.length > 2 ? wishAdded.length + ' variétés en stock critique' : wishAdded.join(', ')}`);
+    }
 
     this.runtimeAlerts = { produce: alertsProduce, buy: alertsBuy };
     const total = alertsProduce.length + alertsBuy.length;
@@ -1281,72 +1452,31 @@ const App = {
     if (document.getElementById('view-alerts').classList.contains('active')) UI.renderAlerts();
   },
 
+  // Retire du stock (lots les plus anciens d'abord). « remaining » = part du besoin non couverte (0 à 1).
+  takeFromStock(varId, seeds, weight) {
+    let remaining = 1;
+    const log = [], empty = new Set();
+    this.data.stocks.filter(s => s.varId === varId && (s.unit === 'graines' || s.unit === 'gr'))
+      .sort((a, b) => parseInt(a.prod) - parseInt(b.prod))
+      .forEach(s => {
+        const need = s.unit === 'gr' ? weight : seeds;   // besoin total dans l'unité du lot
+        if (!(need > 0) || remaining <= 1e-6) return;
+        const take = Math.min(s.qty, remaining * need);
+        if (!(take > 0)) return;
+        s.qty = Math.round((s.qty - take) * 1000) / 1000;
+        remaining -= take / need;
+        log.push(`-${this.unitText(take, s.unit)} (lot ${s.prod})`);
+        if (s.qty <= 0.001) empty.add(s.id);
+      });
+    if (empty.size) this.data.stocks = this.data.stocks.filter(s => !empty.has(s.id));
+    return { log, remaining: remaining > 0.001 ? remaining : 0 };
+  },
   deductSeedsFromStock(varId, seedsNeeded, weightEquivalent) {
-    let weightPerSeed = 0; 
-    
-    if (seedsNeeded > 0 && weightEquivalent > 0) {
-        weightPerSeed = weightEquivalent / seedsNeeded; 
-    }
-
-    const hasWeightStocks = this.data.stocks.some(s => s.varId === varId && s.unit === 'gr');
-    if (hasWeightStocks && weightPerSeed === 0 && seedsNeeded > 0) {
-        UI.toast("⚠️ Conversion manquante : Vous avez du stock en grammes. Veuillez saisir le 'Poids équivalent' pour déduire.");
-    }
-
-    let stocks = this.data.stocks
-      .filter(s => s.varId === varId && (s.unit === 'graines' || s.unit === 'gr'))
-      .sort((a,b) => parseInt(a.prod) - parseInt(b.prod));
-
-    let seedsToDeduct = seedsNeeded;
-    let log = [];
-
-    for (let s of stocks) {
-      if (seedsToDeduct <= 0) break;
-
-      let availableInSeeds = 0; 
-      let takeWeight = 0; 
-      
-      if (s.unit === 'graines') {
-          availableInSeeds = s.qty;
-      } else if (s.unit === 'gr') {
-          if (weightPerSeed === 0) continue; 
-          availableInSeeds = s.qty / weightPerSeed; 
-      } else {
-          continue;
-      }
-
-      let takeSeeds = Math.min(seedsToDeduct, availableInSeeds);
-      
-      if (s.unit === 'graines') {
-          s.qty -= takeSeeds;
-      } else if (s.unit === 'gr') {
-          takeWeight = takeSeeds * weightPerSeed; 
-          s.qty -= takeWeight;
-          s.qty = Math.round(s.qty * 1000) / 1000;
-      }
-
-      seedsToDeduct -= takeSeeds;
-      
-      let deductedAmount = s.unit === 'graines' ? takeSeeds : takeWeight;
-      if (deductedAmount > 0) {
-        log.push(`-${Math.round(deductedAmount * 100) / 100} ${s.unit.startsWith('g') ? 'gr' : 'grn'} (Lot ${s.prod})`);
-      }
-
-      if (s.qty <= 0.001) {
-          this.data.stocks = this.data.stocks.filter(x => x.id !== s.id);
-      }
-    }
-
-    if (seedsToDeduct > 0.5) { 
-       const totalDeducted = seedsNeeded - seedsToDeduct;
-       UI.toast(`⚠️ Stock insuffisant ou lot en grammes non déductible. Seules ${Math.round(totalDeducted)} graines déduites. Manque ${Math.round(seedsToDeduct)} graines.`);
-    } else {
-       UI.toast(`✅ Stock déduit ! (${log.join(', ')})`);
-    }
-
+    const r = this.takeFromStock(varId, seedsNeeded, weightEquivalent);
+    if (!r.log.length) UI.toast('⚠️ Rien déduit : pas de lot dans cette unité (renseignez graines et poids).');
+    else UI.toast(`${r.remaining ? `⚠️ Stock insuffisant, il manque ${Math.round(r.remaining * 100)} % : ` : '✅ Stock déduit : '}${r.log.join(', ')}`);
     this.saveAll();
-    this.renderStocksList();
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId);
+    this.refreshActiveView();
   },
 
   // --- 6. GESTION DES DONNÉES (CRUD) ---
@@ -1389,7 +1519,7 @@ const App = {
     if(!skipConfirm) { 
       this.saveAll(); 
       UI.toast('Variété supprimée.'); 
-      if (this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId);
+      this.refreshActiveView();
     }
   },
   handleVarietySubmit() {
@@ -1400,6 +1530,8 @@ const App = {
     const mode = document.getElementById('var-mode').value;
     const notes = document.getElementById('var-notes').value;
     const minQty = parseFloat(document.getElementById('var-minStockQty').value) || this.DEFAULT_MIN_STOCK_QTY;
+    const minSeeds = parseFloat(document.getElementById('var-minSeeds').value) || minQty;
+    const minPackets = parseFloat(document.getElementById('var-minPackets').value) || 1;
     const disableTracking = document.getElementById('var-disableTracking').checked;
     
     if(!name) return alert('Le nom de la variété est requis.');
@@ -1408,16 +1540,61 @@ const App = {
       const v = this.varById(id);
       if(v) { 
         v.name = name; v.renewalCycle = cycle; v.renewalMode = mode; 
-        v.notes = notes; v.minStockQty = minQty; v.disableTracking = disableTracking; 
+        v.notes = notes; v.minStockQty = minQty; v.minSeeds = minSeeds; v.minPackets = minPackets; v.disableTracking = disableTracking; 
       }
     } else {
-      this.data.varieties.push({ id: this.generateId(), spId, name, renewalCycle: cycle, renewalMode: mode, notes, minStockQty: minQty, disableTracking });
+      this.data.varieties.push({ id: this.generateId(), spId, name, renewalCycle: cycle, renewalMode: mode, notes, minStockQty: minQty, minSeeds, minPackets, disableTracking });
     }
     this.saveAll(); 
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId); 
+    this.refreshActiveView(); 
     UI.closeModals();
     this.checkAutoPlanning();
     this.computeAlerts();
+  },
+
+  handleGroupEdit() {
+    const val = id => document.getElementById(id).value.trim();
+    const num = id => { const n = parseFloat(val(id)); return n > 0 ? n : null; };
+    const list = [...document.querySelectorAll('.group-var:checked')].map(c => this.varById(c.value)).filter(Boolean);
+    if (!list.length) return UI.toast('Cochez au moins une variété.');
+    const ch = {};
+    if (num('group-cycle')) ch.renewalCycle = Math.max(1, Math.round(num('group-cycle')));
+    if (num('group-min-gr')) ch.minStockQty = num('group-min-gr');
+    if (num('group-min-seeds')) ch.minSeeds = num('group-min-seeds');
+    if (num('group-min-packets')) ch.minPackets = num('group-min-packets');
+    if (val('group-mode')) ch.renewalMode = val('group-mode');
+    if (val('group-track')) ch.disableTracking = val('group-track') === 'off';
+    const redoExp = document.getElementById('group-exp').checked;
+    if (!Object.keys(ch).length && !redoExp) return UI.toast('Aucune modification demandée.');
+    if (!confirm(`Modifier ${list.length} variété(s)${redoExp ? " et recalculer l'expiration de leurs lots" : ''} ?`)) return;
+    this.backup('avant modification groupée');
+    const ids = new Map(list.map(v => {
+      // Le seuil en unités suivait celui en grammes : on le fige pour ne pas le changer sans le dire
+      if (ch.minStockQty && !ch.minSeeds) v.minSeeds = this.minOf(v, 'graines');
+      Object.assign(v, ch);
+      return [v.id, parseInt(v.renewalCycle) || 3];
+    }));
+    let lots = 0;
+    if (redoExp) this.data.stocks.forEach(s => {
+      if (!ids.has(s.varId) || !parseInt(s.prod)) return;
+      const exp = parseInt(s.prod) + ids.get(s.varId);
+      if (exp !== s.exp) { s.exp = exp; lots++; }
+    });
+    this.saveAll();
+    this.checkAutoPlanning();
+    this.computeAlerts();
+    this.refreshActiveView();
+    UI.closeModals();
+    UI.toast(`${list.length} variété(s) modifiée(s)${redoExp ? `, ${lots} lot(s) recalculé(s)` : ''}.`);
+  },
+
+  // Ouvre la fiche d'une variété, positionnée dessus
+  openVariety(varId) {
+    const v = this.varById(varId);
+    if (!v) return;
+    this.renderVarieties(v.spId);
+    const card = document.querySelector(`#varieties-list .card[data-var-id="${varId}"]`);
+    if (card) { card.scrollIntoView({ block: 'center' }); card.classList.add('flash'); }
   },
 
   // Stocks
@@ -1445,7 +1622,7 @@ const App = {
     this.saveAll(); 
     this.computeAlerts(); 
     UI.toast("Lot supprimé !");
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId);
+    this.refreshActiveView();
   },
   handleStockSubmit() {
     const id = document.getElementById('stock-id').value;
@@ -1471,8 +1648,10 @@ const App = {
     this.saveAll(); 
     this.computeAlerts(); 
     this.checkAutoPlanning();
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId); 
+    this.refreshActiveView(); 
     UI.closeModals();
+    document.querySelector(`#varieties-list .card[data-var-id="${varId}"]`)?.classList.add('flash');
+    UI.toast(`${this.varById(varId)?.name || 'Lot'} : ${qty} ${unit} (${prod}) enregistré`);
   },
   handleReduceSubmit() {
     const id = document.getElementById('reduce-id').value;
@@ -1482,7 +1661,7 @@ const App = {
     if(!s || !reduceQty || reduceQty <= 0) return alert('Quantité invalide.');
     if(s.qty < reduceQty) return alert(`La quantité à retirer (${reduceQty}) est supérieure au stock restant (${s.qty}).`);
     
-    s.qty -= reduceQty;
+    s.qty = Math.round((s.qty - reduceQty) * 1000) / 1000;
     if (s.qty <= 0) { 
       this.data.stocks = this.data.stocks.filter(x => x.id !== id); 
       UI.toast(`Lot consommé. ${reduceQty} ${s.unit} retirés.`); 
@@ -1493,7 +1672,7 @@ const App = {
     this.saveAll(); 
     this.computeAlerts(); 
     UI.closeModals(); 
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId); 
+    this.refreshActiveView(); 
     if(document.getElementById('view-stocks').classList.contains('active')) this.renderStocksList();
   },
 
@@ -1552,9 +1731,9 @@ const App = {
       // Utiliser le lien direct si disponible
       let variety = w.varId ? this.varById(w.varId) : null;
       // Sinon recherche par nom
-      if (!variety) variety = this.data.varieties.find(v => v.name.toLowerCase() === varietyNameInput.toLowerCase());
+      if (!variety) variety = this.data.varieties.find(v => normText(v.name) === normText(varietyNameInput) && normText(this.spById(v.spId)?.name) === normText(speciesNameInput));
       let species = variety ? this.spById(variety.spId) 
-                            : this.data.species.find(s => s.name.toLowerCase() === speciesNameInput.toLowerCase());
+                            : this.data.species.find(s => normText(s.name) === normText(speciesNameInput));
       
       if(!species) { 
         species = { id: this.generateId(), name: speciesNameInput }; 
@@ -1583,7 +1762,7 @@ const App = {
         qty: 1, 
         unit: 'sachets', 
         prod: currentYear, 
-        exp: currentYear + 3, 
+        exp: currentYear + (parseInt(variety.renewalCycle) || 3), 
         notes: `Achat ${currentYear} chez ${w.supplier || '?'}`,
         origine: 'buy',
         fournisseur: w.supplier || ''
@@ -1615,6 +1794,7 @@ const App = {
     const harvestQty = parseFloat(document.getElementById('prod-harvest-qty').value) || 0;
     const harvestUnit = document.getElementById('prod-harvest-unit').value;
 
+    if(!varId) return alert('Choisissez une variété.');
     if(!year) return alert('Année requise');
 
     if (id) {
@@ -1622,7 +1802,7 @@ const App = {
       if(p) {
         if (status === 'completed' && !p.stockAdded && harvestQty > 0) {
           if (confirm(`Ajouter ${harvestQty} ${harvestUnit} au stock maintenant ?`)) {
-            this.addStock(p.varId, harvestQty, harvestUnit, year, year + 3, `Récolte ${year} (${p.plants || '?'} plants)`, 'produce', '');
+            this.addStock(p.varId, harvestQty, harvestUnit, year, null, `Récolte ${year} (${p.plants || '?'} plants)`, 'produce', '');
             p.stockAdded = true; 
             UI.toast("Stock mis à jour depuis la récolte !");
           }
@@ -1632,7 +1812,7 @@ const App = {
     } else {
       const newProd = { id: this.generateId(), varId, year, plants, status, harvestQty, harvestUnit, stockAdded: false };
       if (status === 'completed' && harvestQty > 0) { 
-        this.addStock(varId, harvestQty, harvestUnit, year, year + 3, `Récolte ${year}`); 
+        this.addStock(varId, harvestQty, harvestUnit, year, null, `Récolte ${year}`); 
         newProd.stockAdded = true; 
       }
       this.data.productions.push(newProd);
@@ -1640,7 +1820,7 @@ const App = {
 
     this.saveAll(); 
     this.computeAlerts(); 
-    if(this.currentSpeciesId) this.renderVarieties(this.currentSpeciesId); 
+    this.refreshActiveView(); 
     UI.closeModals();
     this.renderProductionList();
   },
@@ -1807,16 +1987,7 @@ const App = {
       return s;
     };
 
-    try {
-  // Purge des anciens backups (garde seulement les 3 derniers)
-  const backupKeys = Object.keys(localStorage)
-    .filter(k => k.startsWith('seedGuardianData_backup_'))
-    .sort();
-  while (backupKeys.length >= 3) {
-    localStorage.removeItem(backupKeys.shift());
-  }
-  localStorage.setItem('seedGuardianData_backup_' + new Date().toISOString(), JSON.stringify(this.data));
-} catch(e){ /* noop */ }
+    this.backup('avant fusion des espèces');
 
     const groups = {};
     this.data.species.forEach(sp => {
@@ -1920,9 +2091,25 @@ const App = {
       return;
     }
 
-    container.innerHTML = this.data.species
+    const words = normText(document.getElementById('species-search').value).split(/\s+/).filter(Boolean);
+    let html = '';
+    if (words.length) {
+      const hits = this.data.varieties.map(v => ({ v, sp: this.spById(v.spId)?.name || '?' }))
+        .filter(({ v, sp }) => { const t = normText(v.name + ' ' + sp); return words.every(w => t.includes(w)) && words.some(w => normText(v.name).includes(w)); })
+        .sort((a, b) => a.v.name.localeCompare(b.v.name, 'fr', { numeric: true }));
+      html = hits.slice(0, 60).map(({ v, sp }) => {
+        const info = this.getValidStockInfo(v.id);
+        return `<div class="card" onclick="App.openVariety('${v.id}')" style="cursor:pointer; padding:12px 16px; margin-bottom:8px; border-left-color:${this._speciesColor(v.spId)}"><div style="font-size:0.75rem; font-weight:700; color:${this._speciesColor(v.spId)}">${esc(sp)}</div><div class="card-title" style="font-size:1rem">${esc(v.name)}</div><div style="font-size:0.85rem; color:${info.hasValidStock ? 'var(--texte-gris)' : 'var(--rouge-alerte)'}">${info.hasValidStock ? info.text : 'Aucun stock valide'}</div></div>`;
+      }).join('') + (hits.length > 60 ? `<p style="color:var(--texte-gris); margin:8px 0">${hits.length - 60} autres résultats : précisez la recherche.</p>` : '');
+    }
+    const species = this.data.species
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map(s => {
+      .filter(s => { const t = normText(s.name); return words.every(w => t.includes(w)); });
+    if (words.length && !html && !species.length) {
+      container.innerHTML = '<div class="empty-state"><p>Aucune variété ni espèce trouvée.</p></div>';
+      return;
+    }
+    container.innerHTML = species.map(s => {
         const varCount = this.data.varieties.filter(v => v.spId === s.id).length;
         return `
           <div class="card" onclick="App.renderVarieties('${s.id}')" style="cursor:pointer">
@@ -1935,7 +2122,7 @@ const App = {
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') + html;
   },
 
   renderVarieties(speciesId) {
@@ -1943,7 +2130,11 @@ const App = {
     const species = this.spById(speciesId);
     document.getElementById('variety-page-title').innerText = species ? `Variétés : ${species.name}` : 'Variétés';
     this.navigate('view-varieties');
+    this._fillVarieties(speciesId);
+  },
 
+  _fillVarieties(speciesId) {
+    const species = this.spById(speciesId);
     const container = document.getElementById('varieties-list');
     const filtered = this.data.varieties.filter(v => v.spId === speciesId).sort((a,b) => a.name.localeCompare(b.name));
 
@@ -1957,7 +2148,7 @@ const App = {
         const hasProd = this.data.productions && this.data.productions.some(p => p.varId === v.id && p.status !== 'completed');
         
         return `
-          <div class="card" style="border-left-color: ${stockInfo.hasValidStock ? 'var(--vert-principal)' : 'var(--rouge-alerte)'}">
+          <div class="card" data-var-id="${v.id}" style="border-left-color: ${stockInfo.hasValidStock ? 'var(--vert-principal)' : 'var(--rouge-alerte)'}">
             <div class="card-header">
               <span class="card-title">${esc(v.name)}</span>
               <div style="display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end;">
@@ -1966,7 +2157,7 @@ const App = {
                 ${hasProd ? '<span class="badge" style="background:#fef9c3;color:#92400e;" title="Production en cours">🌱 En prod.</span>' : ''}
               </div>
             </div>
-            <div class="card-info"><i class="fas fa-redo"></i> Cycle : ${v.renewalCycle} ans | Min : ${v.minStockQty}</div>
+            <div class="card-info"><i class="fas fa-redo"></i> Cycle : ${v.renewalCycle} ans | Min : ${App.unitText(App.minOf(v, 'gr'), 'gr')} ou ${App.unitText(App.minOf(v, 'graines'), 'graines')} ou ${App.unitText(App.minOf(v, 'sachets'), 'sachets')}</div>
             
             <div style="margin: 12px 0; border-top: 1px solid var(--bordure-douce); padding-top: 12px;">
               ${stockItems.length > 0 ? stockItems.map(s => {
@@ -2031,7 +2222,7 @@ const App = {
 
   renderStocksList() {
     const container = document.getElementById('stocks-list');
-    const searchTerm = document.getElementById('stock-search').value.toLowerCase();
+    const searchTerm = normText(document.getElementById('stock-search').value);
     const filterSpecies = document.getElementById('stock-filter-species').value;
     const filterOrigine = document.getElementById('stock-filter-origine')?.value || '';
     const sortVal = document.getElementById('stock-sort').value;
@@ -2108,10 +2299,7 @@ const App = {
 
     // --- Filtres ---
     if (searchTerm) list = list.filter(item =>
-      item.varietyName.toLowerCase().includes(searchTerm) ||
-      item.speciesName.toLowerCase().includes(searchTerm) ||
-      (item.notes && item.notes.toLowerCase().includes(searchTerm)) ||
-      (item.fournisseur && item.fournisseur.toLowerCase().includes(searchTerm))
+      normText(`${item.varietyName}|${item.speciesName}|${item.notes || ''}|${item.fournisseur || ''}`).includes(searchTerm)
     );
     if (filterSpecies) list = list.filter(item => item.speciesId === filterSpecies);
     if (filterOrigine) list = list.filter(item => (item.origine || 'produce') === filterOrigine);
@@ -2163,7 +2351,7 @@ const App = {
             <button class="btn btn-sm btn-secondary" onclick="UI.openReduceModal('${item.id}')"><i class="fas fa-minus"></i> Utiliser</button>
             <button class="btn btn-sm btn-secondary" onclick="UI.openModal('modal-stock', '${item.id}', '${item.varId}')"><i class="fas fa-edit"></i></button>
             <button class="btn btn-sm btn-danger" onclick="App.deleteStock('${item.id}')"><i class="fas fa-trash"></i></button>
-            <button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.renderVarieties('${item.spId}')"><i class="fas fa-leaf"></i> Fiche</button>
+            <button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.openVariety('${item.varId}')"><i class="fas fa-leaf"></i> Fiche</button>
           </div>
         </div>
       `;
@@ -2303,6 +2491,7 @@ const App = {
 
     if (this.data.productions.length === 0) {
       document.getElementById('prod-stats') && (document.getElementById('prod-stats').innerHTML = '');
+      document.getElementById('prod-obsolete').innerHTML = '';
       container.innerHTML = `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>Aucune production planifiée.<br>L'app planifie automatiquement les renouvellements.</p></div>`;
       return;
     }
@@ -2311,6 +2500,9 @@ const App = {
     const filterSpId = spSel ? spSel.value : '';
     const filterYear = yearSel ? yearSel.value : '';
     const sortVal = document.getElementById('prod-sort') ? document.getElementById('prod-sort').value : 'year-desc';
+
+    const nObs = this.obsoleteProductions().length;
+    document.getElementById('prod-obsolete').innerHTML = nObs ? `<button class="btn btn-secondary btn-sm" style="width:100%; margin-bottom:12px" onclick="App.removeObsoleteProductions()"><i class="fas fa-broom"></i> ${nObs} production(s) devenue(s) inutile(s) : stock suffisant</button>` : '';
 
     // Stats sur toutes les productions (sans filtre)
     this.renderProductionStats(this.data.productions);
@@ -2359,7 +2551,7 @@ const App = {
           <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
             <button class="btn btn-sm btn-secondary" onclick="UI.openModal('modal-production', '${p.id}', '${p.varId}')"><i class="fas fa-edit"></i></button>
             <button class="btn btn-sm btn-danger" onclick="App.deleteProd('${p.id}')"><i class="fas fa-trash"></i></button>
-            ${v ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.renderVarieties('${v.spId}')" title="Voir la fiche variété"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
+            ${v ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.openVariety('${v.id}')" title="Voir la fiche variété"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
           </div>
         </div>
       `;
@@ -2375,7 +2567,7 @@ const App = {
       const currentSp = spSel.value;
       const spNames = [...new Set(this.data.wishlist.map(w => w.species).filter(Boolean))].sort();
       spSel.innerHTML = '<option value="">Toutes espèces</option>' +
-        spNames.map(n => `<option value="${n}" ${currentSp === n ? 'selected' : ''}>${n}</option>`).join('');
+        spNames.map(n => `<option value="${esc(n)}" ${currentSp === n ? 'selected' : ''}>${esc(n)}</option>`).join('');
     }
 
     // --- Stats ---
@@ -2389,7 +2581,7 @@ const App = {
         const m = String(w.price || '').match(/[\d.,]+/);
         if (m) budget += parseFloat(m[0].replace(',', '.'));
       });
-      const suppliers = new Set(this.data.wishlist.map(w => w.supplier).filter(s => s && s !== 'AUTO (Stock Critique)'));
+      const suppliers = new Set(this.data.wishlist.map(w => w.supplier).filter(s => s && s !== this.AUTO_SUPPLIER));
 
       statsEl.innerHTML = `
         <div class="stat-box" style="border-bottom-color:var(--vert-principal); padding:12px 8px; cursor:pointer;" onclick="App.setWishStatusFilter('all')">
@@ -2490,12 +2682,12 @@ const App = {
           <div class="supplier-group">
             <div class="supplier-title">
               <span>
-                <i class="fas fa-${isSupplierGroup ? 'store' : 'leaf'}"></i> ${gName}
+                <i class="fas fa-${isSupplierGroup ? 'store' : 'leaf'}"></i> ${esc(gName)}
                 ${groupBudget > 0 && isSupplierGroup ? `<span style="font-size:0.75rem; color:var(--texte-gris); margin-left:6px; font-weight:400;">~${groupBudget.toFixed(0)}€</span>` : ''}
               </span>
               <div class="supplier-actions">
                 <span class="supplier-total">${orderedCount}/${items.length} ok</span>
-                ${isSupplierGroup ? `<button class="btn btn-sm btn-primary" onclick="App.buyAndTransferWishlistGroup(this.dataset.supplier)" data-supplier="${gName.replace(/"/g, '&quot;')}" title="Transférer au stock"><i class="fas fa-box-open"></i></button>` : ''}
+                ${isSupplierGroup ? `<button class="btn btn-sm btn-primary" onclick="App.buyAndTransferWishlistGroup(this.dataset.supplier)" data-supplier="${esc(gName)}" title="Transférer au stock"><i class="fas fa-box-open"></i></button>` : ''}
               </div>
             </div>
             ${items.map(w => this._renderWishCard(w)).join('')}
@@ -2510,7 +2702,7 @@ const App = {
     const datalist = document.getElementById('supplier-suggestions');
     if (datalist) {
       const uniqueSuppliers = [...new Set(this.data.wishlist.map(w => w.supplier).filter(s => s))];
-      datalist.innerHTML = uniqueSuppliers.map(s => `<option value="${s}">`).join('');
+      datalist.innerHTML = uniqueSuppliers.map(s => `<option value="${esc(s)}">`).join('');
     }
   },
 
@@ -2531,7 +2723,7 @@ const App = {
           <button class="btn btn-sm ${w.ordered ? 'btn-primary' : 'btn-secondary'}" onclick="App.toggleWishOrdered('${w.id}')" title="${w.ordered ? 'Marquer en attente' : 'Marquer commandé'}"><i class="fas fa-check"></i></button>
           <button class="btn btn-sm btn-secondary" onclick="UI.openModal('modal-wishlist', '${w.id}')"><i class="fas fa-edit"></i></button>
           <button class="btn btn-sm btn-danger" onclick="App.deleteWish('${w.id}')"><i class="fas fa-trash"></i></button>
-          ${w.varId && w._spId ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.renderVarieties('${w._spId}')"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
+          ${w.varId && w._spId ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.openVariety('${w.varId}')"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
         </div>
       </div>
     `;
@@ -2561,7 +2753,7 @@ const App = {
 
   setPlanStatusFilter(status) {
     this.planningStatusFilter = status;
-    document.querySelectorAll('.plan-pill').forEach(p => {
+    document.querySelectorAll('#plan-status-pills .plan-pill').forEach(p => {
       p.classList.toggle('active', p.dataset.status === status);
     });
     this.renderPlanningList();
@@ -2620,7 +2812,7 @@ const App = {
 
   batchChangeStatus(newStatus) {
     if (this.planningSelectedIds.size === 0) return UI.toast('Sélectionnez au moins une entrée.');
-    let deductCount = 0;
+    let deductCount = 0, shortCount = 0;
     this.planningSelectedIds.forEach(id => {
       const p = this.data.plannings.find(x => String(x.id).trim() === String(id).trim());
       if (!p) return;
@@ -2633,28 +2825,7 @@ const App = {
         if (seedsQty <= 0 && weightQty <= 0) {
           UI.toast('⚠️ Planning sans quantité, stock non déduit.');
         } else {
-          let weightPerSeed = (seedsQty > 0 && weightQty > 0) ? weightQty / seedsQty : 0;
-          let stocks = this.data.stocks
-            .filter(s => s.varId === p.varId && (s.unit === 'graines' || s.unit === 'gr'))
-            .sort((a,b) => parseInt(a.prod) - parseInt(b.prod));
-          let toDeduct = seedsQty;
-          let toDeductWeight = seedsQty === 0 && weightQty > 0 ? weightQty : 0;
-          for (let s of stocks) {
-            if (s.unit === 'graines' && toDeduct > 0) {
-              const take = Math.min(s.qty, toDeduct);
-              s.qty -= take;
-              toDeduct -= take;
-            } else if (s.unit === 'gr' && weightPerSeed > 0 && toDeduct > 0) {
-              const takeWeight = Math.min(s.qty, toDeduct * weightPerSeed);
-              s.qty = Math.round((s.qty - takeWeight) * 1000) / 1000;
-              toDeduct -= takeWeight / weightPerSeed;
-            } else if (s.unit === 'gr' && toDeductWeight > 0) {
-              const take = Math.min(s.qty, toDeductWeight);
-              s.qty = Math.round((s.qty - take) * 1000) / 1000;
-              toDeductWeight -= take;
-            }
-          }
-          this.data.stocks = this.data.stocks.filter(s => s.qty > 0.001);
+          if (this.takeFromStock(p.varId, seedsQty, weightQty).remaining) shortCount++;
           deductCount++;
         }
         p.stockDeducted = true;
@@ -2665,7 +2836,7 @@ const App = {
     this.saveAll();
     this.renderPlanningList();
     if (newStatus === 'sown' && deductCount > 0) {
-      UI.toast('✅ Stock déduit pour ' + deductCount + ' planning(s).');
+      UI.toast(shortCount ? `⚠️ ${deductCount} planning(s) semé(s), dont ${shortCount} avec un stock insuffisant.` : `✅ Stock déduit pour ${deductCount} planning(s).`);
     } else {
       UI.toast('Statut mis à jour.');
     }
@@ -2838,12 +3009,12 @@ const App = {
             <i class="fas fa-bullseye"></i> Objectif : ${p.expectedPlants || 0} plants (${p.seedsQty ? p.seedsQty + ' graines' : (p.weightQty ? p.weightQty + ' gr' : '?')} semées, ${p.lossRate || 0}% pertes)
           </div>
           ${p.transplantDate ? `<div class="card-info"><i class="fas fa-box-open"></i> Repiquage : ${new Date(p.transplantDate).toLocaleDateString('fr-FR')}</div>` : ''}
-          ${p.comments ? `<div class="card-info" style="font-style:italic;"><i class="fas fa-comment"></i> ${p.comments}</div>` : ''}
+          ${p.comments ? `<div class="card-info" style="font-style:italic;"><i class="fas fa-comment"></i> ${esc(p.comments)}</div>` : ''}
           ${!this.planningSelectMode ? `
           <div style="display:flex; gap:8px; margin-top:12px; align-items:center;">
             <button class="btn btn-sm btn-secondary" onclick="UI.openPlanningModal('${p.id}')"><i class="fas fa-edit"></i></button>
             <button class="btn btn-sm btn-danger" onclick="App.deletePlanning('${p.id}')"><i class="fas fa-trash"></i></button>
-            ${v ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.renderVarieties('${v.spId}')" title="Voir la fiche variété"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
+            ${v ? `<button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair); margin-left:auto;" onclick="App.openVariety('${v.id}')" title="Voir la fiche variété"><i class="fas fa-leaf"></i> Fiche</button>` : ''}
           </div>` : ''}
         </div>
       `;
@@ -2862,7 +3033,8 @@ const UI = {
     if (!t) { console.log('[Toast]', msg); return; }
     t.innerText = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
   },
 
   openModal(modalId, id = '', parentId = '') {
@@ -2884,7 +3056,9 @@ const UI = {
       document.getElementById('var-cycle').value = v ? v.renewalCycle : 3;
       document.getElementById('var-mode').value = v ? v.renewalMode : 'produce';
       document.getElementById('var-notes').value = v ? v.notes : '';
-      document.getElementById('var-minStockQty').value = v ? (v.minStockQty || 5) : 5;
+      document.getElementById('var-minStockQty').value = App.minOf(v, 'gr');
+      document.getElementById('var-minSeeds').value = App.minOf(v, 'graines');
+      document.getElementById('var-minPackets').value = App.minOf(v, 'sachets');
       document.getElementById('var-disableTracking').checked = v ? (v.disableTracking || false) : false;
     }
     else if (modalId === 'modal-stock') {
@@ -2894,7 +3068,12 @@ const UI = {
       document.getElementById('stock-qty').value = s ? s.qty : '';
       document.getElementById('stock-unit').value = s ? s.unit : 'gr';
       document.getElementById('stock-prod').value = s ? s.prod : new Date().getFullYear();
-      document.getElementById('stock-exp').value = s ? s.exp : new Date().getFullYear() + 3;
+      document.getElementById('stock-exp').value = s ? s.exp : '';
+      Object.assign(document.getElementById('stock-exp').dataset, { manual: '', prod0: s ? s.prod : '', exp0: s ? s.exp : '' });
+      if (!s) this.syncStockExp();
+      const sv = App.varById(parentId);
+      document.getElementById('stock-modal-title').innerText = `${s ? 'Modifier un lot' : 'Nouveau lot'}${sv ? ' : ' + sv.name : ''}`;
+      if (!s) setTimeout(() => document.getElementById('stock-qty').focus({ preventScroll: true }), 60);
       document.getElementById('stock-notes').value = s ? s.notes : '';
       // Origine et fournisseur
       const origine = s ? (s.origine || 'produce') : 'produce';
@@ -2905,21 +3084,7 @@ const UI = {
     else if (modalId === 'modal-wishlist') {
       // Peupler le select variétés existantes
       const varSel = document.getElementById('wish-varId');
-      varSel.innerHTML = '<option value="">— Nouvelle variété —</option>';
-      App.data.species.sort((a,b) => a.name.localeCompare(b.name)).forEach(sp => {
-        const vars = App.data.varieties.filter(v => v.spId === sp.id).sort((a,b) => a.name.localeCompare(b.name));
-        if (vars.length === 0) return;
-        const grp = document.createElement('optgroup');
-        grp.label = sp.name;
-        vars.forEach(v => {
-          const opt = document.createElement('option');
-          opt.value = v.id;
-          opt.textContent = v.name;
-          grp.appendChild(opt);
-        });
-        varSel.appendChild(grp);
-      });
-
+      varSel.innerHTML = '<option value="">— Nouvelle variété —</option>' + this.varietyOptions();
       document.getElementById('wish-id').value = id;
       const w = App.data.wishlist.find(x => x.id === id);
       // Si l'item existant a un varId lié, le sélectionner
@@ -2928,10 +3093,13 @@ const UI = {
       document.getElementById('wish-variety').value = w ? w.variety : '';
       document.getElementById('wish-supplier').value = w ? w.supplier : '';
       document.getElementById('wish-price').value = w ? w.price : '';
+      if (!w && parentId) { varSel.value = parentId; this.onWishVarietyLink(); }
     }
     else if (modalId === 'modal-production') {
       document.getElementById('prod-id').value = id;
+      document.getElementById('prod-varId').innerHTML = '<option value="">Choisir...</option>' + this.varietyOptions();
       document.getElementById('prod-varId').value = parentId;
+      document.getElementById('prod-varId').disabled = !!App.varById(parentId);
       const p = App.data.productions.find(x => x.id === id);
       document.getElementById('prod-year').value = p ? p.year : new Date().getFullYear();
       document.getElementById('prod-plants').value = p ? p.plants : '';
@@ -2939,6 +3107,35 @@ const UI = {
       document.getElementById('prod-harvest-qty').value = p ? p.harvestQty : 0;
       document.getElementById('prod-harvest-unit').value = p ? p.harvestUnit : 'gr';
     }
+  },
+
+  varietyOptions() {
+    return [...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(sp => {
+      const vars = App.data.varieties.filter(v => v.spId === sp.id).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+      return vars.length ? `<optgroup label="${esc(sp.name)}">${vars.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>` : '';
+    }).join('');
+  },
+
+  openGroupEdit() {
+    const vars = App.data.varieties.filter(v => v.spId === App.currentSpeciesId).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    if (!vars.length) return this.toast('Aucune variété dans cette espèce.');
+    document.getElementById('group-title').innerText = `Modifier en groupe : ${App.spById(App.currentSpeciesId)?.name || ''}`;
+    document.getElementById('group-vars').innerHTML = vars.map(v => `<label style="display:flex; gap:8px; padding:3px 0; cursor:pointer"><input type="checkbox" class="group-var" value="${v.id}" checked> ${esc(v.name)}</label>`).join('');
+    ['group-cycle', 'group-min-gr', 'group-min-seeds', 'group-min-packets', 'group-mode', 'group-track'].forEach(i => document.getElementById(i).value = '');
+    document.getElementById('group-all').checked = true;
+    document.getElementById('group-exp').checked = false;
+    this.openModal('modal-group');
+  },
+
+  // L'expiration suit l'année de production tant qu'elle n'est pas saisie à la main.
+  // Nouveau lot : production + cycle de la variété. Lot existant : même décalage que la production.
+  syncStockExp() {
+    const expEl = document.getElementById('stock-exp');
+    if (expEl.dataset.manual) return;
+    const prod = parseInt(document.getElementById('stock-prod').value);
+    const v = App.varById(document.getElementById('stock-varId').value);
+    const keep = expEl.dataset.prod0 ? parseInt(expEl.dataset.exp0) - parseInt(expEl.dataset.prod0) : (parseInt(v?.renewalCycle) || 3);
+    expEl.value = prod >= 2000 && prod <= 2100 ? prod + keep : '';
   },
 
   onStockOrigineChange() {
@@ -3108,7 +3305,7 @@ const UI = {
             ${group.items.map(a => {
               const stockInfo = App.getValidStockInfo(a.variety.id);
               const stockDisplay = stockInfo.hasValidStock 
-                ? `${stockInfo.totalValidQty.toFixed(1)} (exp. ${stockInfo.minExpYear})`
+                ? `${stockInfo.text} (exp. ${stockInfo.minExpYear})`
                 : 'Aucun';
               const lastProd = App.data.productions.filter(p => p.varId === a.variety.id && p.status === 'completed').sort((x,y) => y.year - x.year)[0];
               return `
@@ -3131,7 +3328,7 @@ const UI = {
                     ? `<button class="btn btn-sm btn-primary" onclick="UI.openModal('modal-production', '', '${a.variety.id}')"><i class="fas fa-seedling"></i> Planifier prod.</button>`
                     : `<button class="btn btn-sm btn-primary" onclick="UI.openModal('modal-wishlist', '', '${a.variety.id}')"><i class="fas fa-heart"></i> Ajouter wishlist</button>`
                   }
-                  <button class="btn btn-sm btn-secondary" onclick="App.renderVarieties('${a.variety.spId}')"><i class="fas fa-leaf"></i> Voir fiche</button>
+                  <button class="btn btn-sm btn-secondary" onclick="App.openVariety('${a.variety.id}')"><i class="fas fa-leaf"></i> Voir fiche</button>
                   <button class="btn btn-sm" style="background:#f0fdf4;color:var(--vert-fonce);border:1px solid var(--vert-clair);" onclick="UI.openModal('modal-stock', '', '${a.variety.id}')"><i class="fas fa-plus"></i> Stock</button>
                 </div>
               </div>`;
@@ -3142,9 +3339,289 @@ const UI = {
   }
 };
 
+/**
+ * ==========================================
+ * SAISIE EN LOT DES STOCKS
+ * Le brouillon vit dans sa propre clé : rien n'entre dans les données
+ * (ni dans la sync GitHub) avant « Enregistrer ».
+ * ==========================================
+ */
+const BatchStock = {
+  DRAFT_KEY: 'seedGuardianBatchDraft',
+  common: null,
+  rows: {},          // varId -> { qty: 'texte saisi', unit?, exp? }
+  filter: 'all',
+  lastSave: null,
+  returnTo: null,
+
+  defaults() {
+    const now = new Date();
+    // En janvier-février, on saisit en général la récolte de l'année passée
+    const prod = now.getMonth() < 2 ? now.getFullYear() - 1 : now.getFullYear();
+    return { prod, unit: 'gr', origine: 'produce', fournisseur: '', notes: '', closeProd: false };
+  },
+
+  loadDraft() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(this.DRAFT_KEY)); } catch(e) { /* brouillon illisible */ }
+    this.rows = (d && d.rows) || {};
+    this.common = { ...this.defaults(), ...((d && Object.keys(this.rows).length) ? d.common : {}) };
+  },
+  saveDraft() {
+    try {
+      if (Object.keys(this.rows).length) localStorage.setItem(this.DRAFT_KEY, JSON.stringify({ common: this.common, rows: this.rows }));
+      else localStorage.removeItem(this.DRAFT_KEY);
+    } catch(e) { UI.toast('⚠️ Brouillon non sauvegardé (stockage du navigateur plein)'); }
+  },
+
+  open(spId = '') {
+    const current = document.querySelector('.view-section.active')?.id;
+    this.returnTo = current === 'view-varieties' ? { spId: App.currentSpeciesId } : { view: 'view-stocks' };
+    document.getElementById('bs-species').innerHTML = '<option value="">Toutes espèces</option>' +
+      [...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+    document.getElementById('bs-species').value = spId || '';
+    document.getElementById('bs-search').value = '';
+    this.filter = 'all';
+    App.navigate('view-batch-stock');
+    document.getElementById('nav-stocks').classList.add('active');
+    this.renderCommon();
+    this.renderList();
+  },
+  back() {
+    if (this.returnTo?.spId && App.spById(this.returnTo.spId)) App.renderVarieties(this.returnTo.spId);
+    else App.navigate('view-stocks');
+  },
+
+  // --- Calculs ---
+  parseQty(t) {
+    const x = String(t).trim().replace(',', '.');
+    return /^\d*\.?\d+$|^\d+\.$/.test(x) ? parseFloat(x) : NaN;
+  },
+  unitOf(varId) { return this.rows[varId]?.unit || this.common.unit; },
+  prodOf(varId) { const own = this.rows[varId]?.prod; return own !== undefined ? parseInt(own) : this.common.prod; },
+  expOf(v) {
+    const own = this.rows[v.id]?.exp;
+    return own !== undefined ? parseInt(own) : this.prodOf(v.id) + (parseInt(v.renewalCycle) || 3);
+  },
+  isFilled(id) { return String(this.rows[id]?.qty ?? '').trim() !== ''; },
+  isValid(v) {
+    const exp = this.expOf(v), prod = this.prodOf(v.id);
+    return this.parseQty(this.rows[v.id].qty) > 0 && prod >= 2000 && prod <= 2100 && exp >= prod && exp <= 2100;
+  },
+  filledVarieties() { return App.data.varieties.filter(v => this.isFilled(v.id)); },
+  lotsOfYear(varId) { return App.data.stocks.filter(s => s.varId === varId && parseInt(s.prod) === this.prodOf(varId)); },
+  openProd(varId) { return App.data.productions.find(p => p.varId === varId && parseInt(p.year) === this.prodOf(varId) && p.status !== 'completed' && !p.stockAdded); },
+
+  // --- Affichage ---
+  renderCommon() {
+    const c = this.common;
+    document.getElementById('bs-prod').value = c.prod;
+    ['unit', 'origine', 'fournisseur', 'notes'].forEach(k => document.getElementById('bs-' + k).value = c[k]);
+    document.getElementById('bs-fournisseur-group').style.display = c.origine === 'produce' ? 'none' : '';
+    document.getElementById('bs-close').checked = c.closeProd;
+    document.getElementById('bs-close-group').style.display = c.origine === 'produce' ? 'flex' : 'none';
+    document.getElementById('bs-close-label').innerText = `Passer en « Récolté » la production ${c.prod} des variétés saisies`;
+  },
+  setCommon(key, value) {
+    if (key === 'prod') {
+      const y = parseInt(value);
+      if (!(y >= 2000 && y <= 2100)) { this.renderCommon(); return UI.toast('Année de production invalide.'); }
+      value = y;
+    }
+    this.common[key] = value;
+    if (key === 'origine' && value === 'produce') this.common.fournisseur = '';
+    this.saveDraft();
+    if (key === 'fournisseur' || key === 'notes') return;
+    this.renderCommon();
+    this.renderList();
+  },
+  setFilter(f) { this.filter = f; this.renderList(); },
+
+  renderList() {
+    const y = this.common.prod;
+    const words = normText(document.getElementById('bs-search').value).split(/\s+/).filter(Boolean);
+    const spId = document.getElementById('bs-species').value;
+    const pills = { all: 'Toutes', nolot: `Sans lot ${y}`, prod: `En production ${y}`, filled: 'Saisies' };
+    document.getElementById('bs-pills').innerHTML = Object.entries(pills)
+      .map(([k, l]) => `<button class="plan-pill ${this.filter === k ? 'active' : ''}" onclick="BatchStock.setFilter('${k}')">${l}</button>`).join('');
+
+    const lots = new Map();
+    App.data.stocks.forEach(s => { if (!lots.has(s.varId)) lots.set(s.varId, []); lots.get(s.varId).push(s); });
+    const inProd = new Set(App.data.productions.filter(p => parseInt(p.year) === y).map(p => p.varId));
+
+    const list = App.data.varieties.filter(v => {
+      if (spId && v.spId !== spId) return false;
+      if (this.filter === 'nolot' && (lots.get(v.id) || []).some(s => parseInt(s.prod) === y)) return false;
+      if (this.filter === 'prod' && !inProd.has(v.id)) return false;
+      if (this.filter === 'filled' && !this.isFilled(v.id)) return false;
+      if (!words.length) return true;
+      const hay = normText(v.name + ' ' + (App.spById(v.spId)?.name || ''));
+      return words.every(w => hay.includes(w));
+    });
+    const spName = v => App.spById(v.spId)?.name || '?';
+    list.sort((a, b) => spName(a).localeCompare(spName(b), 'fr') || a.name.localeCompare(b.name, 'fr', { numeric: true }));
+
+    let html = list.length ? '<div class="bs-head"><span>Variété</span><span style="text-align:right">Quantité</span><span>Unité</span><span>Prod.</span><span>Expire</span></div>' : '', lastSp = null;
+    list.forEach(v => {
+      if (v.spId !== lastSp) { html += `<div class="bs-group">${esc(spName(v))}</div>`; lastSp = v.spId; }
+      html += this.rowHtml(v, lots.get(v.id) || []);
+    });
+    if (!list.length) html += `<div class="empty-state" style="padding:24px"><p>Aucune variété pour cette recherche ou ce filtre.</p></div>`;
+    html += this.createHtml();
+    document.getElementById('bs-list').innerHTML = html;
+    this.updateFooter();
+  },
+
+  rowHtml(v, lots) {
+    const y = this.common.prod, r = this.rows[v.id] || {}, unit = this.unitOf(v.id);
+    const txt = s => `${s.qty} ${s.unit === 'graines' ? 'unités' : s.unit}`;
+    const same = lots.filter(s => parseInt(s.prod) === y);
+    const others = lots.filter(s => parseInt(s.prod) !== y).sort((a, b) => b.prod - a.prod);
+    const sub = [
+      same.length ? `<span class="dup">Déjà en ${y} : ${same.map(s => esc(txt(s))).join(' + ')}</span>` : '',
+      ...others.slice(0, 3).map(s => `${esc(s.prod)} : ${esc(txt(s))}`)
+    ].filter(Boolean).join(' · ') || 'Aucun lot';
+    const cls = this.isFilled(v.id) ? (this.isValid(v) ? 'filled' : 'invalid') : '';
+    const n = esc(v.name);
+    return `<div class="bs-row ${cls}" data-id="${v.id}">
+      <div><div class="bs-name">${n}</div><div class="bs-sub">${sub}</div></div>
+      <input class="form-input bs-qty" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="Qté" aria-label="Quantité ${n}" value="${esc(r.qty)}" oninput="BatchStock.setRow('${v.id}', 'qty', this.value)" onkeydown="BatchStock.onQtyKey(event)" onfocus="this.select()">
+      <select class="form-select" aria-label="Unité ${n}" onchange="BatchStock.setRow('${v.id}', 'unit', this.value)">${[['gr', 'gr'], ['graines', 'unités'], ['sachets', 'sachets']].map(([k, l]) => `<option value="${k}" ${k === unit ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <input class="form-input" type="number" inputmode="numeric" aria-label="Production ${n}" title="Année de production" value="${this.prodOf(v.id) || ''}" oninput="BatchStock.setRow('${v.id}', 'prod', this.value)">
+      <input class="form-input bs-exp" type="number" inputmode="numeric" aria-label="Expiration ${n}" title="Année d'expiration" value="${this.expOf(v) || ''}" oninput="BatchStock.setRow('${v.id}', 'exp', this.value)">
+    </div>`;
+  },
+
+  createHtml() {
+    const name = document.getElementById('bs-search').value.trim();
+    if (!name || !App.data.species.length || App.data.varieties.some(v => normText(v.name) === normText(name))) return '';
+    const cur = document.getElementById('bs-species').value;
+    return `<div class="card" style="margin-top:14px; padding:12px; border-left-color:var(--bleu-info)">
+      <div style="margin-bottom:8px;">Nouvelle variété <strong>${esc(name)}</strong></div>
+      <div style="display:flex; gap:8px;">
+        <select id="bs-new-species" class="form-select" style="flex:1; min-width:0; padding:9px" aria-label="Espèce de la nouvelle variété"><option value="">Espèce…</option>${[...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(s => `<option value="${s.id}" ${s.id === cur ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+        <button class="btn btn-sm btn-primary" onclick="BatchStock.createVariety()"><i class="fas fa-plus"></i> Créer</button>
+      </div></div>`;
+  },
+  createVariety() {
+    const name = document.getElementById('bs-search').value.trim();
+    const spId = document.getElementById('bs-new-species').value;
+    if (!spId) return UI.toast("Choisissez l'espèce.");
+    const v = { id: App.generateId(), spId, name, renewalCycle: 3, renewalMode: this.common.origine === 'produce' ? 'produce' : 'buy', notes: '', minStockQty: App.DEFAULT_MIN_STOCK_QTY, disableTracking: false };
+    App.data.varieties.push(v);
+    App.saveAll();
+    this.filter = 'all';
+    document.getElementById('bs-species').value = document.getElementById('bs-species').value ? spId : '';
+    this.renderList();
+    document.querySelector(`#bs-list .bs-row[data-id="${v.id}"] .bs-qty`)?.focus();
+  },
+
+  // --- Saisie ---
+  setRow(varId, key, value) {
+    const r = this.rows[varId] || (this.rows[varId] = {});
+    r[key] = value;
+    if ((key === 'exp' || key === 'prod') && String(value).trim() === '') delete r[key];
+    if (key === 'qty' && String(value).trim() === '' && r.unit === undefined && r.exp === undefined && r.prod === undefined) delete this.rows[varId];
+    this.saveDraft();
+    const row = document.querySelector(`#bs-list .bs-row[data-id="${varId}"]`);
+    if (row) {
+      const f = this.isFilled(varId), ok = f && this.isValid(App.varById(varId));
+      row.classList.toggle('filled', ok);
+      row.classList.toggle('invalid', f && !ok);
+      if (key === 'prod') { const e = this.expOf(App.varById(varId)); row.querySelector('.bs-exp').value = e >= 2000 ? e : ''; }
+    }
+    this.updateFooter();
+  },
+  onSearchKey(e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    document.querySelector('#bs-list .bs-qty')?.focus();
+  },
+  // Entrée : variété suivante, ou retour à la recherche si on travaille sachet par sachet
+  onQtyKey(e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    const search = document.getElementById('bs-search');
+    if (search.value.trim()) {
+      search.value = '';
+      this.renderList();
+      search.focus();
+      return;
+    }
+    const all = [...document.querySelectorAll('#bs-list .bs-qty')];
+    const next = all[all.indexOf(e.target) + 1];
+    if (next) { next.focus({ preventScroll: true }); next.closest('.bs-row').scrollIntoView({ block: 'center' }); }
+    else e.target.blur();
+  },
+  updateFooter() {
+    const n = this.filledVarieties().length, undo = !n && this.lastSave;
+    document.getElementById('bs-count').innerText = n ? `${n} lot${n > 1 ? 's' : ''} à enregistrer` : undo ? `${undo.ids.length} lot${undo.ids.length > 1 ? 's' : ''} enregistré${undo.ids.length > 1 ? 's' : ''}` : 'Aucune quantité saisie';
+    document.getElementById('bs-save').style.display = document.getElementById('bs-clear').style.display = n ? '' : 'none';
+    document.getElementById('bs-undo').style.display = undo ? '' : 'none';
+  },
+  clear() {
+    const n = this.filledVarieties().length;
+    if (!confirm(`Effacer les ${n} quantité(s) saisie(s) et non enregistrée(s) ?`)) return;
+    this.rows = {};
+    this.saveDraft();
+    this.renderList();
+  },
+
+  // --- Enregistrement ---
+  save() {
+    const list = this.filledVarieties(), c = this.common;
+    if (!list.length) return;
+    const bad = list.filter(v => !this.isValid(v));
+    if (bad.length) {
+      document.getElementById('bs-search').value = '';
+      document.getElementById('bs-species').value = '';
+      this.setFilter('filled');
+      document.querySelector('#bs-list .bs-row.invalid')?.scrollIntoView({ block: 'center' });
+      return UI.toast(`${bad.length} ligne(s) à corriger : quantité, production ou expiration.`);
+    }
+    const dup = list.filter(v => this.lotsOfYear(v.id).length);
+    if (dup.length && !confirm(`${dup.length} variété(s) ont déjà un lot de la même année :\n${dup.map(v => `${v.name} (${this.prodOf(v.id)})`).join(', ')}\n\nCréer un lot supplémentaire pour chacune ?`)) return;
+
+    const ids = [], prods = [];
+    list.forEach(v => {
+      const qty = this.parseQty(this.rows[v.id].qty), unit = this.unitOf(v.id);
+      App.addStock(v.id, qty, unit, this.prodOf(v.id), this.expOf(v), c.notes.trim(), c.origine, c.origine === 'produce' ? '' : c.fournisseur.trim());
+      ids.push(App.data.stocks[App.data.stocks.length - 1].id);
+      const p = c.origine === 'produce' && c.closeProd ? this.openProd(v.id) : null;
+      if (p) {
+        prods.push({ ...p });
+        Object.assign(p, { status: 'completed', harvestQty: qty, harvestUnit: unit, stockAdded: true });
+      }
+    });
+    this.lastSave = { ids, prods, rows: this.rows, common: { ...c } };
+    this.rows = {};
+    App.checkAutoPlanning();
+    App.saveAll();
+    App.computeAlerts();
+    this.saveDraft();
+    if (this.filter === 'filled') this.filter = 'all';
+    this.renderList();
+    UI.toast(`✅ ${ids.length} lot(s) enregistré(s)`);
+  },
+  undo() {
+    const l = this.lastSave;
+    if (!l || !confirm(`Retirer du stock les ${l.ids.length} lot(s) qui viennent d'être enregistrés ? Les quantités reviennent dans la saisie.`)) return;
+    const ids = new Set(l.ids);
+    App.data.stocks = App.data.stocks.filter(s => !ids.has(s.id));
+    l.prods.forEach(old => { const p = App.data.productions.find(x => x.id === old.id); if (p) Object.assign(p, old); });
+    this.rows = l.rows; this.common = l.common; this.lastSave = null;
+    App.saveAll();
+    App.computeAlerts();
+    this.saveDraft();
+    this.renderCommon();
+    this.renderList();
+  }
+};
+
 // --- INITIALISATION ---
 window.onload = () => {
   App.loadAll();
+  BatchStock.loadDraft();
   App.checkAutoPlanning();
   App.renderAll();
   
@@ -3178,256 +3655,331 @@ window.onload = () => {
 
 /**
  * ============================================================
- * MODULE GITHUB — Sync des données via GitHub API
+ * MODULE GITHUB — synchronisation par fusion
+ * On garde une copie de la dernière version synchronisée (« base »).
+ * En la comparant aux données locales et à GitHub, on sait qui a changé quoi.
+ * Rien n'est jamais envoyé sans avoir d'abord relu GitHub.
  * ============================================================
  */
+const Merge = {
+  COLLS: ['species', 'varieties', 'stocks', 'wishlist', 'productions', 'plannings'],
+
+  // Texte comparable, indépendant de l'ordre des champs
+  canon(o) {
+    return o === undefined ? '' : JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
+  },
+  index(d, c) { return new Map(((d && d[c]) || []).map(x => [x.id, x])); },
+  same(a, b) {
+    return this.COLLS.every(c => {
+      const A = this.index(a, c), B = this.index(b, c);
+      return A.size === B.size && [...A].every(([id, x]) => B.has(id) && this.canon(x) === this.canon(B.get(id)));
+    });
+  },
+
+  // choices : { 'stocks:id': { sig, side: 'L' | 'R' } }
+  run(base, local, remote, choices = {}) {
+    const out = { ...remote, ...local }, conflicts = [];
+    this.COLLS.forEach(c => {
+      const B = this.index(base, c), L = this.index(local, c), R = this.index(remote, c), res = [];
+      new Set([...L.keys(), ...R.keys()]).forEach(id => {
+        const b = B.get(id), l = L.get(id), r = R.get(id);
+        const cb = this.canon(b), cl = this.canon(l), cr = this.canon(r);
+        if (cl === cr) { res.push(l); return; }
+        if (b && cl === cb) { if (r) res.push(r); return; }
+        if (b && cr === cb) { if (l) res.push(l); return; }
+        if (!l || !r) { res.push(l || r); return; }   // ajout, ou modifié d'un côté et supprimé de l'autre : on garde
+        const m = {}, fields = [], choice = choices[c + ':' + id], sig = cl + cr;
+        new Set([...Object.keys(l), ...Object.keys(r)]).forEach(k => {
+          const fb = this.canon(b && b[k]), fl = this.canon(l[k]), fr = this.canon(r[k]);
+          let v;
+          if (fl === fr) v = l[k];
+          else if (b && fl === fb) v = r[k];
+          else if (b && fr === fb) v = l[k];
+          else { fields.push(k); v = (choice && choice.sig === sig && choice.side === 'R') ? r[k] : l[k]; }
+          if (v !== undefined) m[k] = v;
+        });
+        if (fields.length && !(choice && choice.sig === sig)) conflicts.push({ key: c + ':' + id, coll: c, sig, local: l, remote: r, fields });
+        res.push(m);
+      });
+      out[c] = res;
+    });
+    this.dedupe(out);
+    this.restoreParents(out, [local, remote, base]);
+    return { data: out, conflicts };
+  },
+
+  // Productions vides et souhaits créés automatiquement sur deux appareils : un seul suffit
+  dedupe(d) {
+    const keep = (list, key) => {
+      const best = new Map();
+      list.forEach(x => { const k = key(x); if (k && (!best.has(k) || x.id < best.get(k))) best.set(k, x.id); });
+      return list.filter(x => { const k = key(x); return !k || best.get(k) === x.id; });
+    };
+    d.productions = keep(d.productions, p => App.isBlankProduction(p) ? p.varId + '|' + p.year : null);
+    d.wishlist = keep(d.wishlist, w => w.supplier === App.AUTO_SUPPLIER && !w.ordered ? w.species + '|' + w.variety : null);
+  },
+  // Un lot ajouté ici pour une variété supprimée ailleurs : la variété est rétablie
+  restoreParents(d, sources) {
+    const restore = (coll, ids) => {
+      const have = new Set(d[coll].map(x => x.id));
+      ids.forEach(id => {
+        if (!id || have.has(id)) return;
+        for (const s of sources) { const x = this.index(s, coll).get(id); if (x) { d[coll].push(x); have.add(id); break; } }
+      });
+    };
+    restore('varieties', new Set([...d.stocks, ...d.productions, ...d.plannings].map(x => x.varId)));
+    restore('species', new Set(d.varieties.map(v => v.spId)));
+  },
+  removedCount(from, to) {
+    return this.COLLS.reduce((n, c) => { const T = this.index(to, c); return n + (from[c] || []).filter(x => !T.has(x.id)).length; }, 0);
+  },
+  altered(from, to) {
+    return this.COLLS.some(c => { const T = this.index(to, c); return (from[c] || []).some(x => this.canon(T.get(x.id)) !== this.canon(x)); });
+  }
+};
+
 const GitHub = {
   CONFIG_KEY: 'gh_config',
+  BASE_KEY: 'gh_base',
   DATA_FILE: 'data.json',
   _saveTimeout: null,
   _pendingPush: false,
+  _running: false,
+  _again: false,
+  _choices: {},
+  _review: null,      // décision attendue de l'utilisateur : aucun envoi tant qu'elle est là
+  _lastRun: 0,
 
-  // Charger la config depuis localStorage
   init() {
-    const cfg = this.getConfig();
-    if (cfg) {
-      console.log('[GitHub] Config trouvée pour', cfg.username + '/' + cfg.repo);
-      this.updateSyncIcon('idle');
-      // Auto-pull au démarrage si configuré
-      this.pull(true);
-    } else {
-      this.updateSyncIcon('unconfigured');
-    }
+    if (!this.getConfig()) return this.updateSyncIcon('unconfigured');
+    this.sync(true);
   },
 
   getConfig() {
-    try {
-      return JSON.parse(localStorage.getItem(this.CONFIG_KEY));
-    } catch { return null; }
+    try { return JSON.parse(localStorage.getItem(this.CONFIG_KEY)); } catch { return null; }
+  },
+  getBase() {
+    try { return JSON.parse(localStorage.getItem(this.BASE_KEY)); } catch { return null; }
+  },
+  setBase(d) {
+    try { localStorage.setItem(this.BASE_KEY, JSON.stringify(d)); }
+    catch { localStorage.removeItem(this.BASE_KEY); }
+    localStorage.setItem('gh_last_sync', new Date().toISOString());
   },
 
   saveConfig() {
     const username = document.getElementById('gh-username').value.trim();
     const repo = document.getElementById('gh-repo').value.trim();
     const token = document.getElementById('gh-token').value.trim();
-    if (!username || !repo || !token) {
-      this.setStatus('⚠️ Tous les champs sont requis.', 'orange');
-      return;
-    }
+    if (!username || !repo || !token) return this.setStatus('⚠️ Tous les champs sont requis.', 'orange');
+    const old = this.getConfig();
+    // Autre dépôt : l'ancienne base ne vaut plus rien
+    if (!old || old.username !== username || old.repo !== repo) localStorage.removeItem(this.BASE_KEY);
     localStorage.setItem(this.CONFIG_KEY, JSON.stringify({ username, repo, token }));
-    this.setStatus('✅ Configuration enregistrée !', 'green');
-    this.updateSyncIcon('idle');
-    setTimeout(() => UI.closeModals(), 1000);
+    this.setStatus('✅ Configuration enregistrée, synchronisation...', 'green');
+    this.sync();
   },
 
-  // Tester la connexion
   async testConnection() {
     const username = document.getElementById('gh-username').value.trim();
     const repo = document.getElementById('gh-repo').value.trim();
     const token = document.getElementById('gh-token').value.trim();
-    if (!username || !repo || !token) {
-      this.setStatus('⚠️ Remplis les 3 champs avant de tester.', 'orange');
-      return;
-    }
+    if (!username || !repo || !token) return this.setStatus('⚠️ Remplis les 3 champs avant de tester.', 'orange');
     this.setStatus('⏳ Test en cours...', 'gray');
     try {
-      const r = await fetch(`https://api.github.com/repos/${username}/${repo}`, {
-        headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
-      });
+      const r = await fetch(`https://api.github.com/repos/${username}/${repo}`, { cache: 'no-store', headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' } });
       if (r.ok) {
         const d = await r.json();
-        this.setStatus(`✅ Connecté ! Repo "${d.name}" (${d.private ? 'privé' : 'public'})`, 'green');
-      } else {
-        this.setStatus(`❌ Erreur ${r.status} — vérifiez le token et le nom du repo.`, 'red');
-      }
-    } catch {
-      this.setStatus('❌ Pas de connexion réseau.', 'red');
-    }
+        this.setStatus(`✅ Connecté au dépôt "${d.name}" (${d.private ? 'privé' : '⚠️ public'})`, 'green');
+      } else this.setStatus(`❌ Erreur ${r.status} : vérifiez le token et le nom du dépôt.`, 'red');
+    } catch { this.setStatus('❌ Pas de connexion réseau.', 'red'); }
   },
 
-  // Lire data.json depuis GitHub
-  async pull(silent = false) {
+  // --- Accès au fichier ---
+  _url(cfg) { return `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${this.DATA_FILE}`; },
+  _headers(cfg, accept = 'application/vnd.github.v3+json') { return { Authorization: `token ${cfg.token}`, Accept: accept }; },
+  async _read(cfg) {
+    const r = await fetch(this._url(cfg), { cache: 'no-store', headers: this._headers(cfg) });
+    if (r.status === 404) return { data: null, sha: null };
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const file = await r.json();
+    let text;
+    if (file.content) text = new TextDecoder('utf-8').decode(Uint8Array.from(atob(file.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+    else {  // au-delà de 1 Mo, GitHub ne joint plus le contenu
+      const raw = await fetch(this._url(cfg), { cache: 'no-store', headers: this._headers(cfg, 'application/vnd.github.raw+json') });
+      if (!raw.ok) throw new Error(`HTTP ${raw.status}`);
+      text = await raw.text();
+    }
+    const data = App.normalizeData(JSON.parse(text));
+    if (!data) throw new Error('data.json illisible sur GitHub');
+    return { data, sha: file.sha };
+  },
+  // true si écrit, false si quelqu'un a écrit entre-temps
+  async _write(cfg, data, sha) {
+    const content = btoa(new TextEncoder().encode(JSON.stringify(data, null, 2)).reduce((s, b) => s + String.fromCharCode(b), ''));
+    const r = await fetch(this._url(cfg), {
+      method: 'PUT', headers: { ...this._headers(cfg), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Sync ${new Date().toLocaleString('fr-FR')}`, content, ...(sha ? { sha } : {}) })
+    });
+    if (r.ok) return true;
+    if (r.status === 409 || r.status === 422) return false;
+    const err = await r.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${r.status}`);
+  },
+  _adopt(data) {
+    App.data = data;
+    _origSaveAll();
+    App.renderAll();
+    App.refreshActiveView();
+  },
+
+  // --- Synchronisation ---
+  // mode : 'merge' (normal), 'union' (première fusion acceptée), 'local' / 'remote' (choix forcé)
+  async sync(silent = false, mode = 'merge') {
     const cfg = this.getConfig();
     if (!cfg) return;
-    if (!silent) this.updateSyncIcon('syncing');
-    try {
-      const r = await fetch(
-        `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${this.DATA_FILE}`,
-        { headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' } }
-      );
-      if (r.status === 404) {
-        // Fichier n'existe pas encore → on pousse les données locales
-        if (!silent) UI.toast('📤 Première sync — envoi des données locales...');
-        await this.push();
-        return;
-      }
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const file = await r.json();
-      const content = JSON.parse(new TextDecoder('utf-8').decode(Uint8Array.from(atob(file.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
-      // Comparer avec les données locales
-      const localStr = JSON.stringify(App.data);
-      const remoteStr = JSON.stringify(content);
-      if (localStr !== remoteStr) {
-        if (silent) {
-          // Fusion silencieuse : GitHub gagne si données locales vides
-          const localEmpty = App.data.varieties.length === 0 && App.data.stocks.length === 0;
-          if (localEmpty) {
-            App.data = content;
-            App.saveAll();
-            App.renderAll();
-            UI.toast('☁️ Données chargées depuis GitHub');
-          } else {
-            // Données des deux côtés → signaler le conflit
-            this.updateSyncIcon('conflict');
-            UI.toast('⚠️ Données locales et GitHub différentes — ouvrez Sync pour choisir');
-          }
-        } else {
-          if (confirm('Les données GitHub sont différentes des données locales.\n\nOK = charger depuis GitHub (écrase le local)\nAnnuler = garder le local')) {
-            App.data = content;
-            App.saveAll();
-            App.renderAll();
-            UI.toast('☁️ Données chargées depuis GitHub');
-          }
-        }
-      } else {
-        if (!silent) UI.toast('✅ Données déjà à jour');
-      }
-      this.updateSyncIcon('idle');
-      // Stocker le SHA pour le prochain push
-      localStorage.setItem('gh_sha', file.sha);
-    } catch (e) {
-      console.warn('[GitHub] Pull échoué:', e);
-      this.updateSyncIcon(navigator.onLine ? 'error' : 'offline');
-      if (!silent) UI.toast('❌ Sync échouée : ' + e.message);
-    }
-  },
-
-  // Écrire data.json vers GitHub
-  async push() {
-    const cfg = this.getConfig();
-    if (!cfg) {
-      UI.openModal('modal-github');
-      return;
-    }
+    if (this._running) { this._again = true; return; }
+    this._running = true;
+    clearTimeout(this._saveTimeout);
     this.updateSyncIcon('syncing');
     try {
-      // Si pas de SHA connu, le récupérer d'abord pour éviter le 422
-      let sha = localStorage.getItem('gh_sha') || null;
-      if (!sha) {
-        await this.refreshSha(cfg);
-        sha = localStorage.getItem('gh_sha') || null;
-      }
-
-      const content = btoa(new TextEncoder().encode(JSON.stringify(App.data, null, 2))
-  .reduce((data, byte) => data + String.fromCharCode(byte), ''));
-      const body = {
-        message: `Sync ${new Date().toLocaleString('fr-FR')}`,
-        content,
-        ...(sha ? { sha } : {})
-      };
-      const r = await fetch(
-        `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${this.DATA_FILE}`,
-        {
-          method: 'PUT',
-          headers: {
-            Authorization: `token ${cfg.token}`,
-            Accept: 'application/vnd.github.v3+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(body)
-        }
-      );
-      if (!r.ok) {
-        const err = await r.json();
-        // Conflit SHA → refetch et retry une fois
-        if (r.status === 409 || r.status === 422) {
-          console.warn('Conflit détecté, récupération du nouveau SHA...');
-          const newSha = await this.refreshSha(cfg);
-          const retryBody = {
-            message: `Sync ${new Date().toLocaleString('fr-FR')}`,
-            content,
-            ...(newSha ? { sha: newSha } : {})
-          };
-          const retry = await fetch(
-            `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${this.DATA_FILE}`,
-            {
-              method: 'PUT',
-              headers: {
-                Authorization: `token ${cfg.token}`,
-                Accept: 'application/vnd.github.v3+json',
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(retryBody)
-            }
-          );
-          if (!retry.ok) {
-            const err2 = await retry.json();
-            throw new Error(err2.message || `HTTP ${retry.status}`);
-          }
-          const result = await retry.json();
-          localStorage.setItem('gh_sha', result.content.sha);
-          this.updateSyncIcon('idle');
-          this._pendingPush = false;
-          UI.toast('☁️ Sauvegardé sur GitHub');
-          return;
-        }
-        throw new Error(err.message || `HTTP ${r.status}`);
-      }
-      const result = await r.json();
-      localStorage.setItem('gh_sha', result.content.sha);
-      this.updateSyncIcon('idle');
+      let done = false;
+      for (let i = 0; i < 4 && !done; i++) done = await this._attempt(cfg, mode, silent);
+      if (!done) throw new Error('GitHub modifié en même temps, nouvel essai plus tard');
       this._pendingPush = false;
-      UI.toast('☁️ Sauvegardé sur GitHub');
     } catch (e) {
-      console.warn('[GitHub] Push échoué:', e);
+      console.warn('[GitHub] Sync échouée :', e);
       this._pendingPush = true;
       this.updateSyncIcon(navigator.onLine ? 'error' : 'offline');
-      UI.toast('⚠️ Sync échouée — données sauvées localement');
+      this.setStatus('❌ ' + e.message, 'red');
+      if (!silent) UI.toast('⚠️ Sync échouée, données gardées sur cet appareil');
     }
+    this._running = false;
+    this._lastRun = Date.now();
+    if (this._again) { this._again = false; this.schedulePush(); }
   },
 
-  // Récupérer le SHA actuel du fichier
-  async refreshSha(cfg) {
-  try {
-    const r = await fetch(
-      `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${this.DATA_FILE}`,
-      { headers: { Authorization: `token ${cfg.token}`, Accept: 'application/vnd.github.v3+json' } }
-    );
+  async _attempt(cfg, mode, silent) {
+    const { data: remote, sha } = await this._read(cfg);
+    // À partir d'ici et jusqu'à l'écriture, aucune attente : App.data ne peut pas bouger
+    const local = App.data;
+    const localEmpty = !local.varieties.length && !local.stocks.length;
+    const base = localEmpty ? null : this.getBase();
+    let merged;
 
-    if (r.status === 404) {
-      localStorage.removeItem('gh_sha');
-      return null;
+    if (!remote) merged = local;
+    else if (mode === 'local') merged = local;
+    else if (mode === 'remote' || localEmpty) merged = remote;
+    else {
+      const res = Merge.run(base, local, remote, this._choices);
+      const strip = d => { const x = { ...d }; Merge.dedupe(x); return x; };
+      if (!base && mode !== 'union' && !Merge.same(strip(local), strip(remote)))
+        return this._ask({ type: 'first', local, remote });
+      const removed = Merge.removedCount(remote, res.data);
+      const total = Merge.COLLS.reduce((n, c) => n + remote[c].length, 0);
+      if (base && mode !== 'union' && removed > 20 && removed > total * 0.3)
+        return this._ask({ type: 'mass', local, remote, removed });
+      if (res.conflicts.length) return this._ask({ type: 'conflicts', conflicts: res.conflicts, mode });
+      merged = res.data;
     }
 
-    if (!r.ok) return null;
+    const snapshot = JSON.parse(JSON.stringify(merged));
+    if (merged !== local && !Merge.same(merged, local)) {
+      if (!localEmpty && Merge.altered(local, merged)) App.backup('avant sync');
+      this._adopt(merged);
+      if (!silent || !localEmpty) UI.toast('☁️ Modifications de l\'autre appareil intégrées');
+    }
+    const mustWrite = !remote || !Merge.same(snapshot, remote);
+    if (mustWrite && !(await this._write(cfg, snapshot, sha))) return false;
+    this.setBase(snapshot);
+    this._choices = {};
+    this._review = null;
+    this.updateSyncIcon('idle');
+    this.setStatus(`✅ À jour (${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })})`, 'green');
+    if (!silent) document.getElementById('modal-sync-choice').classList.remove('open');
+    return true;
+  },
 
-    const f = await r.json();
-    localStorage.setItem('gh_sha', f.sha);
-    return f.sha;
+  // --- Décisions ---
+  _ask(review) {
+    this._review = review;
+    this.updateSyncIcon('conflict');
+    this.setStatus('⚠️ Une décision est nécessaire avant de synchroniser.', 'orange');
+    // On n'interrompt pas une saisie en cours : la fenêtre ne s'ouvre d'elle-même que si rien n'est ouvert
+    const busy = document.querySelector('.modal-overlay.open:not(#modal-github):not(#modal-sync-choice)') || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+    if (!busy) this.openReview();
+    else UI.toast('⚠️ Sync en attente : touchez le nuage pour choisir');
+    return true;
+  },
+  openReview() {
+    const r = this._review, body = document.getElementById('sync-choice-body');
+    if (!r) return;
+    const btn = (label, js, cls = 'btn-secondary') => `<button class="btn ${cls}" style="width:100%; margin-top:8px" onclick="${js}">${label}</button>`;
+    if (r.type === 'conflicts') {
+      const names = { species: 'Espèce', varieties: 'Variété', stocks: 'Lot', wishlist: 'Souhait', productions: 'Production', plannings: 'Semis' };
+      body.innerHTML = `<p style="margin-bottom:12px">${r.conflicts.length} fiche(s) modifiée(s) des deux côtés. Tout le reste sera fusionné.</p>
+        <div style="display:flex; gap:8px; margin-bottom:12px"><button class="btn btn-sm btn-secondary" style="flex:1" onclick="GitHub.pickAll('L')">Tout : cet appareil</button><button class="btn btn-sm btn-secondary" style="flex:1" onclick="GitHub.pickAll('R')">Tout : GitHub</button></div>` +
+        r.conflicts.map((c, i) => {
+          const v = App.varById(c.local.varId) || (c.coll === 'varieties' ? c.local : null);
+          const label = v ? v.name + (c.coll !== 'varieties' ? ' ' + (c.local.prod || c.local.year || c.local.sowingDate || '') : '') : (c.local.name || c.local.variety || '');
+          const desc = side => c.fields.map(f => `${esc(this.FIELDS[f] || f)} : <strong>${esc(this.fieldText(f, c[side][f]))}</strong>`).join('<br>');
+          return `<div style="border:1px solid var(--bordure-douce); border-radius:8px; padding:10px; margin-bottom:10px">
+            <div style="font-weight:700; margin-bottom:6px">${names[c.coll]} · ${esc(label)}</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.88rem">
+              <label style="cursor:pointer"><input type="radio" name="sc${i}" value="L" checked> Cet appareil<br>${desc('local')}</label>
+              <label style="cursor:pointer"><input type="radio" name="sc${i}" value="R"> GitHub<br>${desc('remote')}</label>
+            </div></div>`;
+        }).join('') + btn('<i class="fas fa-check"></i> Fusionner avec ces choix', 'GitHub.applyChoices()', 'btn-primary');
+    } else {
+      const n = d => `${d.varieties.length} variétés, ${d.stocks.length} lots, ${d.productions.length} productions`;
+      body.innerHTML = `<p style="margin-bottom:12px">${r.type === 'first'
+          ? 'Première synchronisation avec fusion : cet appareil et GitHub sont différents, et l\'historique manque pour savoir ce qui a été supprimé.'
+          : `${r.removed} fiches présentes sur GitHub ont disparu de cet appareil. Est-ce voulu ?`}</p>
+        <p style="font-size:0.9rem"><strong>Cet appareil :</strong> ${n(r.local)}<br><strong>GitHub :</strong> ${n(r.remote)}</p>` +
+        (r.type === 'first' ? btn('Fusionner les deux (conseillé)', "GitHub.decide('union')", 'btn-primary') + '<small style="color:var(--texte-gris)">Rien n\'est perdu, mais une fiche supprimée d\'un seul côté peut réapparaître.</small>' : '') +
+        btn('Garder uniquement cet appareil', "GitHub.decide('local')") + btn('Garder uniquement GitHub', "GitHub.decide('remote')");
+    }
+    UI.closeModals();
+    document.getElementById('modal-sync-choice').classList.add('open');
+  },
+  FIELDS: { name: 'Nom', qty: 'Quantité', unit: 'Unité', prod: 'Production', exp: 'Expiration', notes: 'Notes', origine: 'Origine', fournisseur: 'Fournisseur', renewalCycle: 'Cycle', renewalMode: 'Mode', minStockQty: 'Seuil gr', minSeeds: 'Seuil unités', minPackets: 'Seuil sachets', disableTracking: 'Alertes coupées', year: 'Année', plants: 'Plants', status: 'Statut', harvestQty: 'Récolte', harvestUnit: 'Unité récolte', stockAdded: 'Ajouté au stock', sowingDate: 'Semis', seedsQty: 'Graines', weightQty: 'Poids', lossRate: 'Pertes', expectedPlants: 'Plants attendus', transplantDate: 'Repiquage', comments: 'Notes', stockDeducted: 'Stock déduit', species: 'Espèce', variety: 'Variété', supplier: 'Fournisseur', price: 'Prix', ordered: 'Commandé' },
+  fieldText(f, v) {
+    const t = { produce: 'Production maison', buy: 'Achat', gift: 'Don', graines: 'unités', planned: 'Planifié', 'in-progress': 'En cours', completed: 'Récolté', sown: 'Semé', germinated: 'Levée', transplanted: 'Repiqué', cancelled: 'Annulé', true: 'oui', false: 'non' };
+    return v === undefined || v === null || v === '' ? 'vide' : (t[v] || v);
+  },
+  pickAll(side) { document.querySelectorAll(`#sync-choice-body input[value="${side}"]`).forEach(x => x.checked = true); },
+  applyChoices() {
+    const mode = this._review.mode;
+    this._review.conflicts.forEach((c, i) => { this._choices[c.key] = { sig: c.sig, side: document.querySelector(`input[name="sc${i}"]:checked`).value }; });
+    this._review = null;
+    UI.closeModals();
+    this.sync(false, mode);
+  },
+  decide(mode) {
+    if (mode === 'local' && !confirm('Remplacer les données de GitHub par celles de cet appareil ?')) return;
+    if (mode === 'remote' && !confirm('Remplacer les données de cet appareil par celles de GitHub ? Une sauvegarde automatique est faite avant.')) return;
+    this._review = null;
+    UI.closeModals();
+    this.sync(false, mode);
+  },
 
-  } catch {
-    return null;
-  }
-},
-
-  // Sync automatique : push 3s après la dernière modification
+  // Synchro automatique 3 s après la dernière modification
   schedulePush() {
     clearTimeout(this._saveTimeout);
+    if (!this.getConfig()) return;
+    if (this._review) return this.updateSyncIcon('conflict');
     this.updateSyncIcon('pending');
-    this._saveTimeout = setTimeout(() => {
-      if (this.getConfig()) this.push();
-    }, 3000);
+    this._saveTimeout = setTimeout(() => this.sync(true), 3000);
+  },
+  // Retour sur l'app : on récupère ce qui a changé ailleurs
+  onVisible() {
+    if (document.visibilityState === 'visible' && this.getConfig() && !this._review && Date.now() - this._lastRun > 30000) this.sync(true);
   },
 
-  // Sync manuelle depuis le bouton header
   syncNow() {
-    const cfg = this.getConfig();
-    if (!cfg) {
-      // Pas configuré → ouvrir la modale de config
-      this.openConfigModal();
-    } else {
-      this.push();
-    }
+    if (this._review) return this.openReview();
+    this.openConfigModal();
+    if (this.getConfig()) { this.setStatus('⏳ Synchronisation...', 'gray'); this.sync(); }
   },
 
   openConfigModal() {
@@ -3436,6 +3988,9 @@ const GitHub = {
     document.getElementById('gh-repo').value = cfg.repo || '';
     document.getElementById('gh-token').value = cfg.token || '';
     document.getElementById('gh-status').textContent = '';
+    document.getElementById('gh-force').style.display = cfg.token ? 'flex' : 'none';
+    document.getElementById('gh-config').open = !cfg.token;
+    App.renderBackups();
     UI.closeModals();
     document.getElementById('modal-github').classList.add('open');
   },
@@ -3457,7 +4012,7 @@ const GitHub = {
       idle:          { icon: 'fa-cloud',              color: '#22c55e', dot: false,   title: 'Sync GitHub — à jour' },
       syncing:       { icon: 'fa-sync fa-spin',        color: '#457b9d', dot: false,   title: 'Synchronisation...' },
       pending:       { icon: 'fa-cloud-upload-alt',    color: '#f4a261', dot: true,    title: 'Modifications en attente...' },
-      conflict:      { icon: 'fa-exclamation-circle',  color: '#f4a261', dot: true,    title: 'Conflit — cliquez pour résoudre' },
+      conflict:      { icon: 'fa-exclamation-circle',  color: '#f4a261', dot: true,    title: 'Choix nécessaire : cliquez' },
       error:         { icon: 'fa-exclamation-triangle', color: '#e63946', dot: true,   title: 'Erreur de sync' },
       offline:       { icon: 'fa-cloud',               color: '#6b7280', dot: false,   title: 'Hors-ligne — données locales' },
       unconfigured:  { icon: 'fa-cloud',               color: '#6b7280', dot: false,   title: 'Configurer GitHub Sync' },
@@ -3478,11 +4033,9 @@ App.saveAll = function() {
 };
 
 // Retry push auto quand réseau revient
+document.addEventListener('visibilitychange', () => GitHub.onVisible());
 window.addEventListener('online', () => {
-  if (GitHub._pendingPush) {
-    UI.toast('📶 Connexion rétablie — sync en cours...');
-    GitHub.push();
-  }
+  if (GitHub._pendingPush && !GitHub._review) GitHub.sync(true);
 });
 
 </script>
