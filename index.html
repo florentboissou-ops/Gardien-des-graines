@@ -232,6 +232,21 @@
   </div>
 </div>
 
+<div id="modal-cycles" class="modal-overlay">
+  <div class="modal-content" style="max-width:600px">
+    <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3>Durées par espèce</h3>
+      <button class="btn btn-sm btn-secondary" style="border-radius:50%;width:32px;height:32px;padding:0;" onclick="UI.closeModals()"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--texte-gris); margin-bottom:10px">Le cycle s'applique à toutes les variétés de l'espèce. Champ vide : rien ne change.</p>
+    <button class="btn btn-sm btn-secondary" style="width:100%; margin-bottom:10px" onclick="document.querySelectorAll('.cyc-input').forEach(i => { if (i.dataset.sug) i.value = i.dataset.sug; })">Remplir avec toutes les suggestions</button>
+    <div style="display:grid; grid-template-columns:minmax(0,1fr) 44px 74px 58px; gap:6px; font-size:0.75rem; font-weight:700; color:var(--texte-gris); padding-bottom:4px"><span>Espèce</span><span>Actuel</span><span>Suggéré</span><span>Nouveau</span></div>
+    <div id="cycles-list" style="max-height:46vh; overflow-y:auto"></div>
+    <label style="display:flex; gap:8px; align-items:flex-start; font-size:0.9rem; margin:14px 0; cursor:pointer"><input type="checkbox" id="cycles-exp" checked style="margin-top:4px"> Recalculer aussi l'expiration des lots existants des espèces renseignées (production + cycle)</label>
+    <button class="btn btn-primary" style="width:100%" onclick="App.handleCycles()"><i class="fas fa-check"></i> Appliquer</button>
+  </div>
+</div>
+
 <div id="modal-group" class="modal-overlay">
   <div class="modal-content">
     <div class="modal-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -294,6 +309,7 @@
 
   <div id="view-species" class="view-section">
     <input id="species-search" class="form-input" placeholder="🔍 Trouver une variété ou une espèce" autocomplete="off" oninput="App.renderSpeciesList()" style="margin-bottom:14px; background:var(--blanc-pur)">
+    <button class="btn btn-secondary btn-sm" onclick="UI.openCycles()" style="width:100%; margin:-4px 0 14px"><i class="fas fa-hourglass-half"></i> Durées de conservation par espèce</button>
     <div id="species-list"></div>
     <div style="text-align:center; margin:24px 0 90px"><button class="btn btn-secondary btn-sm" onclick="App.confirmMergeDuplicateSpecies()"><i class="fas fa-compress-arrows-alt"></i> Fusionner les espèces en double</button></div>
     <button class="btn btn-primary btn-float" onclick="UI.openModal('modal-species')"><i class="fas fa-plus"></i></button>
@@ -844,6 +860,7 @@ const App = {
   currentSpeciesId: null,
   DEFAULT_MIN_STOCK_QTY: 5,
   AUTO_SUPPLIER: 'AUTO (Stock Critique)',
+  isAutoWish(w) { return !w.ordered && (w.supplier === this.AUTO_SUPPLIER || w.supplier === 'AUTO (Achat Urgent)'); },
   BACKUP_PREFIX: 'seedGuardianData_backup_',
 
   // Constantes de conversion (Graines -> Grammes)
@@ -860,6 +877,17 @@ const App = {
     legumineuses: { name: 'Légumineuses (Haricots, Pois, Fèves)', seedsPerGram: 2 },
     fines_herbes: { name: 'Fines Herbes (Persil, Aneth, Basilic)', seedsPerGram: 500 },
     par_defaut: { name: 'Non listé (Valeur manuelle recommandée)', seedsPerGram: 100 }
+  },
+
+  // Durées de conservation (années). Base : Knott's Handbook for Vegetable Growers, repris par
+  // les universités du Nebraska (G2090), de l'Illinois et Purdue. « ~ » : par analogie botanique.
+  SEED_LIFE: {
+    'ail': '~2', 'aubergine': 4, 'bette': 4, 'betterave': 4, 'brocoli': 3, 'carotte': 3, 'celeri branche': 3, 'celeri rave': 3,
+    'chicoree': 4, 'chou cabus': 4, 'chou chinois': 3, 'chou de bruxelles': 4, 'chou fleur': 4, 'chou frise': 4, 'chou rave': 3,
+    'concombre': 5, 'courges': 4, 'courgette': 4, 'epinard': 3, 'fenouil': 4, 'feves': '~3', 'gombo': 2, 'haricot': 3,
+    'haricot a rames': 3, 'haricot a rames mangetout': 3, 'laitue': 5, 'melon': 5, 'moutarde': 4, 'navet': 4, 'oignon': 2,
+    'panais': 1, 'pasteque': 4, 'physalis': '~4', 'piment': 3, 'poireau': 2, 'pois': 3, 'pois chiche': '~3', 'poivron': 3,
+    'radis': 5, 'rutabaga': 4, 'scorsonere': '~2', 'tomate': 4, 'tomatillo': '~4'
   },
 
   // --- 2. UTILITAIRES & SAUVEGARDE ---
@@ -956,6 +984,11 @@ const App = {
         const parsed = this.normalizeData(JSON.parse(stored));
         if (!parsed) throw new Error('structure inattendue');
         this.data = parsed;
+        // Restes d'anciennes versions
+        this.data.varieties.forEach(v => {
+          if (v.notes === 'undefined') v.notes = '';
+          if (!v.renewalMode) v.renewalMode = 'produce';
+        });
         // Migration : ajouter origine/fournisseur aux lots existants
         this.data.stocks.forEach(s => {
           if (!s.origine) {
@@ -1404,7 +1437,7 @@ const App = {
     const known = new Set(this.data.varieties.map(v => (this.spById(v.spId)?.name || '?') + '|' + v.name));
     const wishes = this.data.wishlist.filter(w => {
       const k = w.species + '|' + w.variety;
-      return !(w.supplier === this.AUTO_SUPPLIER && !w.ordered && known.has(k) && !critical.has(k));
+      return !(this.isAutoWish(w) && known.has(k) && !critical.has(k));
     });
     wishRemoved = this.data.wishlist.length - wishes.length;
     if (wishAdded.length || wishRemoved) {
@@ -1586,6 +1619,28 @@ const App = {
     this.refreshActiveView();
     UI.closeModals();
     UI.toast(`${list.length} variété(s) modifiée(s)${redoExp ? `, ${lots} lot(s) recalculé(s)` : ''}.`);
+  },
+
+  handleCycles() {
+    const cyc = new Map();
+    document.querySelectorAll('.cyc-input').forEach(i => { const n = Math.round(parseFloat(i.value)); if (n >= 1 && n <= 30) cyc.set(i.dataset.sp, n); });
+    const redo = document.getElementById('cycles-exp').checked, y = new Date().getFullYear();
+    const vars = this.data.varieties.filter(v => cyc.has(v.spId) && parseInt(v.renewalCycle) !== cyc.get(v.spId));
+    const lots = redo ? this.data.stocks.map(s => ({ s, sp: this.varById(s.varId)?.spId })).filter(({ s, sp }) => cyc.has(sp) && parseInt(s.prod))
+      .map(({ s, sp }) => ({ s, exp: parseInt(s.prod) + cyc.get(sp) })).filter(x => x.exp !== parseInt(x.s.exp)) : [];
+    if (!vars.length && !lots.length) return UI.toast('Aucun changement.');
+    const longer = lots.filter(x => x.exp > x.s.exp).length;
+    const dead = lots.filter(x => x.exp < y && x.s.exp >= y).length, back = lots.filter(x => x.exp >= y && x.s.exp < y).length;
+    if (!confirm(`${vars.length} variété(s) changent de cycle.` + (redo ? `\n${lots.length} lot(s) recalculé(s) : ${longer} prolongé(s), ${lots.length - longer} raccourci(s).\n${dead} lot(s) deviennent expirés, ${back} redeviennent valides.` : '') + '\n\nUne sauvegarde automatique est faite avant. Appliquer ?')) return;
+    this.backup('avant changement des durées');
+    vars.forEach(v => { v.renewalCycle = cyc.get(v.spId); });
+    lots.forEach(x => { x.s.exp = x.exp; });
+    this.saveAll();
+    this.checkAutoPlanning();
+    this.computeAlerts();
+    this.refreshActiveView();
+    UI.closeModals();
+    UI.toast(`Durées appliquées : ${vars.length} variété(s), ${lots.length} lot(s).`);
   },
 
   // Ouvre la fiche d'une variété, positionnée dessus
@@ -2581,7 +2636,7 @@ const App = {
         const m = String(w.price || '').match(/[\d.,]+/);
         if (m) budget += parseFloat(m[0].replace(',', '.'));
       });
-      const suppliers = new Set(this.data.wishlist.map(w => w.supplier).filter(s => s && s !== this.AUTO_SUPPLIER));
+      const suppliers = new Set(this.data.wishlist.map(w => w.supplier).filter(s => s && !String(s).startsWith('AUTO (')));
 
       statsEl.innerHTML = `
         <div class="stat-box" style="border-bottom-color:var(--vert-principal); padding:12px 8px; cursor:pointer;" onclick="App.setWishStatusFilter('all')">
@@ -3114,6 +3169,20 @@ const UI = {
       const vars = App.data.varieties.filter(v => v.spId === sp.id).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       return vars.length ? `<optgroup label="${esc(sp.name)}">${vars.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>` : '';
     }).join('');
+  },
+
+  openCycles() {
+    document.getElementById('cycles-list').innerHTML = [...App.data.species].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map(sp => {
+      const c = App.data.varieties.filter(v => v.spId === sp.id).map(v => parseInt(v.renewalCycle) || 3);
+      if (!c.length) return '';
+      const lo = Math.min(...c), hi = Math.max(...c), raw = App.SEED_LIFE[normText(sp.name)], sug = raw ? String(raw).replace('~', '') : '';
+      return `<div style="display:grid; grid-template-columns:minmax(0,1fr) 44px 74px 58px; gap:6px; align-items:center; padding:5px 0; border-top:1px solid var(--bordure-douce)">
+        <span style="font-weight:600; overflow-wrap:anywhere">${esc(sp.name)}</span><span>${lo === hi ? lo : lo + ' à ' + hi}</span>
+        ${sug ? `<button class="btn btn-sm btn-secondary" onclick="this.nextElementSibling.value='${sug}'">${sug} an${sug > 1 ? 's' : ''}${String(raw).startsWith('~') ? ' *' : ''}</button>` : '<span></span>'}
+        <input class="form-input cyc-input" type="number" min="1" max="30" inputmode="numeric" style="padding:7px 5px" data-sp="${sp.id}" data-sug="${sug}" aria-label="Nouveau cycle ${esc(sp.name)}"></div>`;
+    }).join('') + '<small style="color:var(--texte-gris)">* par analogie avec une espèce proche</small>';
+    document.getElementById('cycles-exp').checked = true;
+    this.openModal('modal-cycles');
   },
 
   openGroupEdit() {
@@ -3669,7 +3738,9 @@ const Merge = {
     return o === undefined ? '' : JSON.stringify(o, (k, v) => (v && typeof v === 'object' && !Array.isArray(v)) ? Object.fromEntries(Object.keys(v).sort().map(x => [x, v[x]])) : v);
   },
   index(d, c) { return new Map(((d && d[c]) || []).map(x => [x.id, x])); },
+  extras(...ds) { return [...new Set(ds.flatMap(d => Object.keys(d || {})))].filter(k => !this.COLLS.includes(k)); },
   same(a, b) {
+    if (this.extras(a, b).some(k => this.canon(a[k]) !== this.canon(b[k]))) return false;
     return this.COLLS.every(c => {
       const A = this.index(a, c), B = this.index(b, c);
       return A.size === B.size && [...A].every(([id, x]) => B.has(id) && this.canon(x) === this.canon(B.get(id)));
@@ -3679,6 +3750,9 @@ const Merge = {
   // choices : { 'stocks:id': { sig, side: 'L' | 'R' } }
   run(base, local, remote, choices = {}) {
     const out = { ...remote, ...local }, conflicts = [];
+    this.extras(local, remote).forEach(k => {   // blocs annexes (« potager ») : modifiés d'un côté, on prend ce côté
+      if (remote[k] !== undefined && base && this.canon(local[k]) === this.canon(base[k])) out[k] = remote[k];
+    });
     this.COLLS.forEach(c => {
       const B = this.index(base, c), L = this.index(local, c), R = this.index(remote, c), res = [];
       new Set([...L.keys(), ...R.keys()]).forEach(id => {
@@ -3716,7 +3790,7 @@ const Merge = {
       return list.filter(x => { const k = key(x); return !k || best.get(k) === x.id; });
     };
     d.productions = keep(d.productions, p => App.isBlankProduction(p) ? p.varId + '|' + p.year : null);
-    d.wishlist = keep(d.wishlist, w => w.supplier === App.AUTO_SUPPLIER && !w.ordered ? w.species + '|' + w.variety : null);
+    d.wishlist = keep(d.wishlist, w => App.isAutoWish(w) ? w.species + '|' + w.variety : null);
   },
   // Un lot ajouté ici pour une variété supprimée ailleurs : la variété est rétablie
   restoreParents(d, sources) {
