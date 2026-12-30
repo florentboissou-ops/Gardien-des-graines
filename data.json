@@ -6985,6 +6985,17 @@
       "notes": "",
       "origine": "produce",
       "fournisseur": ""
+    },
+    {
+      "id": "myaifjcss04g18",
+      "varId": "miuogc690bmlux6lxqyg",
+      "qty": 40,
+      "unit": "graines",
+      "prod": 2024,
+      "exp": 2028,
+      "notes": "",
+      "origine": "buy",
+      "fournisseur": "Gardenline"
     }
   ],
   "wishlist": [
