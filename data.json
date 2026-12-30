@@ -3251,6 +3251,18 @@
       "notes": "",
       "minStockQty": 5,
       "disableTracking": false
+    },
+    {
+      "id": "myaip1shtr4n7y",
+      "spId": "_bhw3gy4xm",
+      "name": "Africaine population petite",
+      "renewalCycle": 4,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "minSeeds": 5,
+      "minPackets": 1,
+      "disableTracking": false
     }
   ],
   "stocks": [
