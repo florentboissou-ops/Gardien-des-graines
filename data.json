@@ -6373,8 +6373,8 @@
       "prod": 2025,
       "exp": 2028,
       "notes": "Experimental farm ",
-      "origine": "produce",
-      "fournisseur": ""
+      "origine": "buy",
+      "fournisseur": "Experimental farm"
     },
     {
       "id": "mkvo5ilb4q3345",
