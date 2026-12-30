@@ -7266,6 +7266,17 @@
       "notes": "",
       "origine": "buy",
       "fournisseur": "Graines enchantées"
+    },
+    {
+      "id": "myajckq9xbfwar",
+      "varId": "miumrz4wun7a5hketk8",
+      "qty": 10,
+      "unit": "gr",
+      "prod": 2025,
+      "exp": 2028,
+      "notes": "",
+      "origine": "produce",
+      "fournisseur": ""
     }
   ],
   "wishlist": [
