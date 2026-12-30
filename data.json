@@ -581,7 +581,9 @@
       "minStockQty": 5,
       "disableTracking": true,
       "renewalMode": "buy",
-      "notes": ""
+      "notes": "",
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "_t6ys4vxb4",
@@ -948,7 +950,9 @@
       "renewalMode": "produce",
       "notes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": true,
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "miuokxv0ahhcuky6by",
@@ -4676,17 +4680,6 @@
       "notes": "",
       "origine": "buy",
       "fournisseur": "Egt"
-    },
-    {
-      "id": "miuoirj39dpbghl6t1",
-      "varId": "miuoiey3jpyss37q5fo",
-      "qty": 4,
-      "unit": "graines",
-      "prod": 2024,
-      "exp": 2028,
-      "notes": "",
-      "origine": "produce",
-      "fournisseur": ""
     },
     {
       "id": "miuppb8y2ns2emcc9oj",
