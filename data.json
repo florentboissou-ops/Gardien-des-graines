@@ -927,12 +927,14 @@
     {
       "id": "miuohce4e1fjup03wdh",
       "spId": "_bhw3gy4xm",
-      "name": "Tsakoniki ",
+      "name": "Tsakoniki",
       "renewalCycle": 4,
       "renewalMode": "produce",
       "notes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": true,
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "miuoiey3jpyss37q5fo",
