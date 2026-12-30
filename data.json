@@ -3287,6 +3287,18 @@
       "minSeeds": 5,
       "minPackets": 1,
       "disableTracking": false
+    },
+    {
+      "id": "myaipv2knlvkj2",
+      "spId": "_bhw3gy4xm",
+      "name": "Population petite",
+      "renewalCycle": 4,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "minSeeds": 5,
+      "minPackets": 1,
+      "disableTracking": false
     }
   ],
   "stocks": [
