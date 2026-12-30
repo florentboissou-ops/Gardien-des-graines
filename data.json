@@ -887,12 +887,14 @@
     {
       "id": "miuo7w3egdcchk42z2o",
       "spId": "_bhw3gy4xm",
-      "name": "Cookstown orange ",
+      "name": "Cookstown orange",
       "renewalCycle": 4,
       "renewalMode": "produce",
       "notes": "Amère ",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": true,
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "miuo8k3m1nx1xkkn9v",
