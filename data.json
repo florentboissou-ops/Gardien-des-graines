@@ -3263,6 +3263,18 @@
       "minSeeds": 5,
       "minPackets": 1,
       "disableTracking": false
+    },
+    {
+      "id": "myaipbb29ln1rg",
+      "spId": "_bhw3gy4xm",
+      "name": "Africaine population grosse",
+      "renewalCycle": 4,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "minSeeds": 5,
+      "minPackets": 1,
+      "disableTracking": false
     }
   ],
   "stocks": [
