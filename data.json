@@ -4610,13 +4610,13 @@
     {
       "id": "miuogkoud05vsozpsls",
       "varId": "miuogc690bmlux6lxqyg",
-      "qty": 5,
+      "qty": 3,
       "unit": "graines",
-      "prod": 2024,
-      "exp": 2028,
+      "prod": 2022,
+      "exp": 2026,
       "notes": "",
-      "origine": "produce",
-      "fournisseur": ""
+      "origine": "buy",
+      "fournisseur": "Egt"
     },
     {
       "id": "miuohoggxffo258hl7h",
