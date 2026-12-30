@@ -4729,13 +4729,13 @@
     {
       "id": "miummsb20yk0nabryd9",
       "varId": "_o470za1py",
-      "qty": 6,
+      "qty": 7,
       "unit": "graines",
-      "prod": 2024,
-      "exp": 2027,
+      "prod": 2025,
+      "exp": 2028,
       "notes": "",
-      "origine": "produce",
-      "fournisseur": ""
+      "origine": "buy",
+      "fournisseur": "Cultive ta rue"
     },
     {
       "id": "miump6t6ricygx8mq7a",
