@@ -904,7 +904,9 @@
       "renewalMode": "produce",
       "notes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": true,
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "miuodkl7611xeyhfeyb",
