@@ -5444,13 +5444,13 @@
     {
       "id": "miumwrgvql3gerk095",
       "varId": "_mbgcpcgoz",
-      "qty": 8,
+      "qty": 6,
       "unit": "graines",
       "prod": 2025,
       "exp": 2028,
       "notes": "",
-      "origine": "produce",
-      "fournisseur": ""
+      "origine": "buy",
+      "fournisseur": "Cultive ta rue"
     },
     {
       "id": "miuodsd373lpj5aiyc7",
