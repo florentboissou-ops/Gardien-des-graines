@@ -3303,6 +3303,18 @@
       "minSeeds": 5,
       "minPackets": 1,
       "disableTracking": false
+    },
+    {
+      "id": "myaj0ti073bb87",
+      "spId": "_d148lm7cn",
+      "name": "Miniature chocolate bell",
+      "renewalCycle": 3,
+      "renewalMode": "produce",
+      "notes": "",
+      "minStockQty": 5,
+      "minSeeds": 5,
+      "minPackets": 1,
+      "disableTracking": false
     }
   ],
   "stocks": [
