@@ -2878,7 +2878,9 @@
       "renewalMode": "produce",
       "notes": "",
       "minStockQty": 5,
-      "disableTracking": false
+      "disableTracking": false,
+      "minSeeds": 5,
+      "minPackets": 1
     },
     {
       "id": "mjkhlvvh6ys5hx",
