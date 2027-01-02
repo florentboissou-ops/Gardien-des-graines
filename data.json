@@ -7410,6 +7410,78 @@
       "price": "?",
       "ordered": false,
       "varId": "mivggwgxmfpo1lu9cd"
+    },
+    {
+      "id": "auto-miuomkxoa9hp7vof4z7",
+      "species": "Chou Fleur",
+      "variety": "Géant d'automne primus ",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuomkxoa9hp7vof4z7"
+    },
+    {
+      "id": "auto-miuorcg8wcuncejo4n",
+      "species": "Chou Fleur",
+      "variety": "Merveille de toutes saisons ",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuorcg8wcuncejo4n"
+    },
+    {
+      "id": "auto-miuoz0qlw2h38mu4tg",
+      "species": "Chou Cabus",
+      "variety": "Bacalan de Limoges ",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuoz0qlw2h38mu4tg"
+    },
+    {
+      "id": "auto-miuq2o7s79nzgjul7xr",
+      "species": "Concombre ",
+      "variety": "Cornichon vert petit de Paris ",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuq2o7s79nzgjul7xr"
+    },
+    {
+      "id": "auto-miuqfzejcm0w0fieitq",
+      "species": "Melon ",
+      "variety": "Banane",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuqfzejcm0w0fieitq"
+    },
+    {
+      "id": "auto-miuqvdbvuuermq8pfh",
+      "species": "Courges ",
+      "variety": "Musquée de Provence ",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuqvdbvuuermq8pfh"
+    },
+    {
+      "id": "auto-miuqzvu44nwls797qyc",
+      "species": "Courges ",
+      "variety": "Uchiki kuri",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "miuqzvu44nwls797qyc"
+    },
+    {
+      "id": "auto-mivh9q3ydvn5gn4nevo",
+      "species": "Carotte",
+      "variety": "Géante de Tilques",
+      "supplier": "AUTO (Stock Critique)",
+      "price": "?",
+      "ordered": false,
+      "varId": "mivh9q3ydvn5gn4nevo"
     }
   ],
   "productions": [
